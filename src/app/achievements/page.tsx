@@ -2,11 +2,13 @@ import React from 'react';
 import Link from 'next/link';
 import Folder from '@/components/Folder';
 import { detailedAchievements } from '@/data/achievements';
+import { buildMetadata } from '@/lib/seo';
 
-export const metadata = {
-  title: 'Achievements & Experience | Shameem',
-  description: 'Exhibition catalog of awards, hackathons won, technical presentation defenses, and industry software development experiences by Shameem.',
-};
+export const metadata = buildMetadata(
+  '/achievements',
+  'Achievements & Experience | Shameem Muhammed',
+  'Awards, hackathon recognitions, technical presentations and software development experience of Shameem Muhammed.',
+);
 
 export default function AchievementsPage() {
   const folderColors = ['#111111', '#d6d6d6', '#222222'];

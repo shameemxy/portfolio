@@ -5,6 +5,7 @@ import { Navbar } from '@/components/Navbar';
 import { Footer } from '@/components/Footer';
 import { GlobalBeams } from '@/components/GlobalBeams';
 import { ThemeProvider } from '@/components/ThemeContext';
+import { SITE_DESCRIPTION, SITE_TITLE, SITE_URL } from '@/lib/seo';
 
 const dmSans = DM_Sans({
   subsets: ['latin'],
@@ -13,35 +14,14 @@ const dmSans = DM_Sans({
   display: 'swap',
 });
 
+// Site-wide defaults. Canonical URLs are set per page, never here.
 export const metadata: Metadata = {
-  title: 'Shameem | Software Builder',
-  description: 'Personal portfolio of Shameem, a computer science student building AI-powered applications, software products, and experimental safety systems.',
-  metadataBase: new URL('https://shameem-portfolio-placeholder.com'),
+  metadataBase: new URL(SITE_URL),
+  title: SITE_TITLE,
+  description: SITE_DESCRIPTION,
   icons: {
     icon: '/brand/favicon.svg',
     apple: '/brand/apple-touch-icon.png',
-  },
-  openGraph: {
-    title: 'Shameem | Software Builder',
-    description: 'Personal portfolio of Shameem, a computer science student building AI-powered applications, software products, and experimental safety systems.',
-    url: 'https://shameem-portfolio-placeholder.com',
-    siteName: 'Shameem Portfolio',
-    images: [
-      {
-        url: '/brand/og-image.png',
-        width: 1200,
-        height: 630,
-        alt: 'Shameem Software Studio Portfolio',
-      },
-    ],
-    locale: 'en_US',
-    type: 'website',
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'Shameem | Software Builder',
-    description: 'Personal portfolio of Shameem, a computer science student building AI-powered applications, software products, and experimental safety systems.',
-    images: ['/brand/og-image.png'],
   },
 };
 

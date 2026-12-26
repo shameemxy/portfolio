@@ -9,10 +9,18 @@ import { ComingSoon } from '@/components/ComingSoon';
 import { AboutSection } from '@/components/AboutSection';
 import { ContactForm } from '@/components/ContactForm';
 import { projects } from '@/data/projects';
+import { buildMetadata, personJsonLd, SITE_DESCRIPTION, SITE_TITLE } from '@/lib/seo';
+
+export const metadata = buildMetadata('/', SITE_TITLE, SITE_DESCRIPTION);
 
 export default function HomePage() {
   return (
     <div>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd).replace(/</g, '\\u003c') }}
+      />
+
       {/* 1. Hero Section */}
       <Hero />
 

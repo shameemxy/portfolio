@@ -24,7 +24,7 @@ export const siteConfig: SiteConfig = {
   role: 'Computer science student and software builder',
   headline: 'Building thoughtful software products.',
   subheadline: 'AI-powered applications, developer tools, safety systems, and software built around real-world problems.',
-  aboutThesis: "I'm Shameem, a computer science student and software builder focused on creating useful software across AI, product development, mobile applications, developer tools, safety systems, management platforms, civic technology, and cybersecurity.",
+  aboutThesis: "I'm Shameem Muhammed, a computer science student and software builder focused on creating useful software across AI, product development, mobile applications, developer tools, safety systems, management platforms, civic technology, and cybersecurity.",
   aboutDetails: "I enjoy turning ideas into working products, experimenting quickly with AI-assisted development, and going deeper into the engineering behind the systems I build.",
   socials: {
     github: 'https://github.com/shameemxy',
