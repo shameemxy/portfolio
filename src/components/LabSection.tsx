@@ -49,7 +49,7 @@ export const LabSection: React.FC = () => {
         </div>
 
         {/* Focus Cards (Single Surface Dark Cards) */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
           {labItems.map((item) => (
             <div
               key={item.index}

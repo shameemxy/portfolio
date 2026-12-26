@@ -59,7 +59,7 @@ export const StorySection: React.FC = () => {
               </div>
 
               <div className="md:col-span-4">
-                <h3 className="font-bisoca text-2xl text-[#F3F3F0] font-normal mb-1">
+                <h3 className="font-bisoca text-xl lg:text-2xl text-[#F3F3F0] font-normal mb-1">
                   {chap.title}
                 </h3>
                 <span className="font-mono text-xs text-[#707070] uppercase tracking-[0.15em]">
