@@ -26,7 +26,7 @@ export const Navbar: React.FC = () => {
         </Link>
 
         {/* Desktop Navigation Links & Controls */}
-        <nav className="hidden md:flex items-center gap-8 md:gap-10">
+        <nav className="hidden xl:flex items-center gap-8 md:gap-10">
           {siteConfig.navigation.map((item) => (
             <Link
               key={item.label}
@@ -66,7 +66,7 @@ export const Navbar: React.FC = () => {
         </nav>
 
         {/* Mobile Controls */}
-        <div className="flex items-center gap-3 md:hidden">
+        <div className="flex items-center gap-3 xl:hidden">
           <button
             onClick={toggleTheme}
             aria-label="Toggle Theme"
@@ -99,7 +99,7 @@ export const Navbar: React.FC = () => {
 
       {/* Mobile Drawer Menu */}
       {mobileMenuOpen && (
-        <div className="md:hidden mt-3 border border-[#292929] bg-[#0A0A0A]/95 backdrop-blur-md px-6 py-6 flex flex-col gap-4 rounded-xl text-[#F3F3F0]">
+        <div className="xl:hidden mt-3 border border-[#292929] bg-[#0A0A0A]/95 backdrop-blur-md px-6 py-6 flex flex-col gap-4 rounded-xl text-[#F3F3F0]">
           {siteConfig.navigation.map((item) => (
             <Link
               key={item.label}

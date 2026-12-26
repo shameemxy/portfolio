@@ -55,7 +55,7 @@ export const EditorialProjectFeature: React.FC<EditorialProjectFeatureProps> = (
                   {/* Project Editorial Content */}
                   <div className={`lg:col-span-5 ${isEven ? '' : 'lg:col-start-1'}`}>
                     <div className="flex items-center gap-3 mb-4 font-mono text-xs tracking-[0.2em] uppercase opacity-60">
-                      <span>PROJECT 0${index + 1}</span>
+                      <span>PROJECT 0{index + 1}</span>
                       <span>/</span>
                       <span>{project.name}</span>
                     </div>
@@ -99,7 +99,7 @@ export const EditorialProjectFeature: React.FC<EditorialProjectFeatureProps> = (
                           href={project.links.live}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex items-center gap-2 font-sans text-xs tracking-[0.15em] font-semibold bg-current text-background px-5 py-2.5 hover:opacity-90 transition-opacity uppercase rounded-md"
+                          className="inline-flex items-center gap-2 font-sans text-xs tracking-[0.15em] font-semibold bg-[#F3F3F0] text-[#0A0A0A] px-5 py-2.5 hover:opacity-90 transition-opacity uppercase rounded-md"
                         >
                           <span>OPEN LIVE SITE</span>
                           <span>↗</span>
