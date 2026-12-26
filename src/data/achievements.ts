@@ -105,7 +105,7 @@ export const detailedAchievements: AchievementCategory[] = [
       {
         id: 'student-builder-milestone',
         title: 'Independent Software Studio Milestones',
-        description: 'Built and published six distinct software projects spanning AI, safety, cybersecurity, and productivity tools.',
+        description: 'Built and published seven distinct software projects spanning AI, safety, cybersecurity, and productivity tools.',
         metadata: 'Studio Development • Full-Stack Engineering',
       },
     ],

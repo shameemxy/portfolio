@@ -6,7 +6,7 @@ export interface ProjectImage {
 }
 
 export interface ProjectLinks {
-  github: string;
+  github?: string;
   live?: string;
 }
 
@@ -28,6 +28,39 @@ export interface Project {
 }
 
 export const projects: Project[] = [
+  {
+    slug: 'beary-ai',
+    name: 'Beary AI',
+    category: 'Language Data & AI',
+    shortDescription: 'A language-data project for Beary, built on two published Beary lexical references, with a public introductory site.',
+    longDescription: 'Beary AI is a language-data project for Beary, a language of Coastal Karnataka. It merges parsed dictionary entries and cleaned flashcard records from two published Beary lexical references, repairs OCR errors in Kannada-script text, and prepares leakage-free training and validation splits.',
+    technologies: ['Data Cleaning', 'OCR Error Repair', 'Union-Find', 'Leakage-Free Splits'],
+    accent: '#B08968',
+    featured: true,
+    coverImage: {
+      src: '/projects/beary/01-landing.png',
+      alt: 'Beary AI site headline: Give the Beary voice a place in history',
+      label: 'Introductory Site',
+    },
+    screenshots: [
+      {
+        src: '/projects/beary/01-landing.png',
+        alt: 'Beary AI site headline: Give the Beary voice a place in history',
+        label: 'Introductory Site',
+      },
+    ],
+    currentState: 'Dataset preparation stage, with a public introductory site that shows a small hand-picked sample lexicon.',
+    capabilities: [
+      'Merges dictionary, flashcard, sentence and trilingual parallel text data',
+      'Repairs an OCR misreading of a Kannada-script letter against the romanized column',
+      'Union-Find grouping keeps every form of a headword in the same split',
+      'Group-wise 90/10 split with no validation prompts appearing in training data',
+      'Filters corrupted Unicode in Kannada-script entries',
+    ],
+    links: {
+      live: 'https://shameemxy.github.io/BearyAI_introductory/',
+    },
+  },
   {
     slug: 'dermaai',
     name: 'DermaAI',
@@ -83,61 +116,62 @@ export const projects: Project[] = [
     },
   },
   {
-    slug: 'pulsesafe',
-    name: 'PulseSafe',
+    slug: 'pulsetrack',
+    name: 'PulseTrack',
     category: 'Emergency SOS System',
-    shortDescription: 'An automatic emergency SOS system detecting dangerous situations using mobile accelerometer sensors and location signals.',
-    longDescription: 'PulseSafe is an emergency monitoring and alert system engineered for personal safety. The current prototype utilizes device accelerometer movements to detect sudden impacts or danger, triggering a timed emergency cancellation flow before transmitting location data and emergency contact alerts.',
-    technologies: ['React Native', 'ExpoGo', 'Mobile Accelerometer', 'Location Services', 'Safety Protocol'],
+    shortDescription: 'A multimodal emergency detection and alert app that uses impact, audio and route signals to warn saved contacts.',
+    longDescription: 'PulseTrack, which grew from the PulseSafe hackathon prototype, is an emergency detection and alert system for personal safety. It combines accelerometer impact detection, audio distress gating and a GPS route watchdog, gives the user a countdown to cancel false alarms, then alerts saved contacts and shares a live tracking link.',
+    technologies: ['React Native', 'Expo', 'TypeScript', 'Next.js', 'Supabase', 'Twilio'],
     accent: '#E63946',
     featured: true,
     coverImage: {
-      src: '/projects/pulsesafe/06-monitoring-center.png',
-      alt: 'PulseSafe emergency monitoring center live feed interface',
-      label: 'Emergency Monitoring Center',
+      src: '/projects/pulsetrack/02-emergency-detected.jpg',
+      alt: 'PulseTrack emergency detected countdown screen',
+      label: 'Emergency Alert Countdown Screen',
+      isMobile: true,
     },
     screenshots: [
       {
-        src: '/projects/pulsesafe/04-protection-mode.jpg',
-        alt: 'PulseSafe active protection mode and accelerometer data screen',
-        label: 'Active Protection Mode Telemetry',
+        src: '/projects/pulsetrack/04-protection-mode.jpg',
+        alt: 'Protection mode screen with accelerometer readings, from the PulseSafe prototype',
+        label: 'Protection Mode (PulseSafe prototype)',
         isMobile: true,
       },
       {
-        src: '/projects/pulsesafe/02-emergency-detected.jpg',
-        alt: 'PulseSafe emergency detected countdown screen',
+        src: '/projects/pulsetrack/02-emergency-detected.jpg',
+        alt: 'PulseTrack emergency detected countdown screen',
         label: 'Emergency Alert Countdown Screen',
         isMobile: true,
       },
       {
-        src: '/projects/pulsesafe/01-emergency-contacts.jpg',
-        alt: 'PulseSafe emergency contacts management',
-        label: 'Saved Emergency Contacts',
+        src: '/projects/pulsetrack/01-emergency-contacts.jpg',
+        alt: 'Emergency contacts screen, from the PulseSafe prototype',
+        label: 'Saved Emergency Contacts (PulseSafe prototype)',
         isMobile: true,
       },
       {
-        src: '/projects/pulsesafe/05-settings.jpg',
-        alt: 'PulseSafe motion detection settings',
-        label: 'Accelerometer Motion Sensitivity Settings',
+        src: '/projects/pulsetrack/05-settings.jpg',
+        alt: 'Motion detection settings screen, from the PulseSafe prototype',
+        label: 'Motion Sensitivity Settings (PulseSafe prototype)',
         isMobile: true,
       },
       {
-        src: '/projects/pulsesafe/06-monitoring-center.png',
-        alt: 'PulseSafe emergency monitoring center live feed interface',
-        label: 'Emergency Monitoring Center Feed',
+        src: '/projects/pulsetrack/06-monitoring-center.png',
+        alt: 'Emergency monitoring dashboard, from the PulseSafe prototype',
+        label: 'Monitoring Center (PulseSafe prototype)',
       },
     ],
-    currentState: 'ExpoGo mobile prototype featuring accelerometer-based sudden movement detection, interactive emergency cancellation countdown timer, location and timestamp transmission, saved contact management, and central monitoring dashboard.',
+    currentState: 'Mobile app built with React Native and Expo, with a Next.js web companion for live tracking. Screens marked as PulseSafe prototype show the earlier version.',
     futureDirection: 'Planned expansion includes 10-second emergency video recording, 10-second audio capture, offline alert transmission via LoRa packets, and adaptive AI movement pattern analysis to minimize false alarms while active.',
     capabilities: [
-      'Sudden movement & fall detection via device accelerometer',
-      'Emergency cancellation countdown window to prevent false alerts',
-      'Automatic GPS location & timestamp payload transmission',
-      'Saved emergency contact directory and instant notification flow',
-      'Centralized monitoring center overview interface',
+      'Accelerometer impact detection with audio distress gating',
+      'GPS route watchdog that flags deviation from the planned route',
+      'Cancellation countdown with vibration and a silent duress PIN',
+      'Live tracking links with a web companion view',
+      'Contact alerts on WhatsApp through Supabase Edge Functions and Twilio',
     ],
     links: {
-      github: 'https://github.com/shameemxy/PulseSafe',
+      github: 'https://github.com/shameemxy/PulseTrack-App',
     },
   },
   {

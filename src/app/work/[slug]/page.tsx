@@ -35,7 +35,7 @@ export default async function ProjectDetailPage({ params }: { params: Promise<{ 
             <span>BACK TO ARCHIVE</span>
           </Link>
           <span className="font-sans text-xs text-[#707070] tracking-[0.15em] uppercase font-mono">
-            CATALOG ITEM 0{projectIndex + 1} / 06
+            CATALOG ITEM 0{projectIndex + 1} / 0{projects.length}
           </span>
         </div>
       </div>

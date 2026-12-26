@@ -17,7 +17,7 @@ export const ArchiveSection: React.FC = () => {
             </h2>
           </div>
           <p className="font-sans text-sm text-[#A5A5A0] max-w-md leading-relaxed">
-            The complete body of software projects engineered by Shameem, spanning AI skincare, emergency SOS mobile platforms, cybersecurity phishing simulations, fitness intelligence, school management systems, and DBMS civic complaint tools.
+            The complete body of software projects engineered by Shameem, spanning Beary language data, AI skincare, emergency SOS mobile platforms, cybersecurity phishing simulations, fitness intelligence, school management systems, and DBMS civic complaint tools.
           </p>
         </div>
 
