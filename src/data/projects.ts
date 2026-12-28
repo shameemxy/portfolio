@@ -92,9 +92,10 @@ export const projects: Project[] = [
     accent: '#E63946',
     featured: true,
     coverImage: {
-      src: '/projects/pulsesafe/06-monitoring-center.png',
-      alt: 'PulseSafe emergency monitoring center live feed interface',
-      label: 'Emergency Monitoring Center',
+      src: '/projects/pulsesafe/02-emergency-detected.jpg',
+      alt: 'PulseSafe emergency detected countdown screen',
+      label: 'Emergency Alert Countdown Screen',
+      isMobile: true,
     },
     screenshots: [
       {
@@ -120,11 +121,6 @@ export const projects: Project[] = [
         alt: 'PulseSafe motion detection settings',
         label: 'Accelerometer Motion Sensitivity Settings',
         isMobile: true,
-      },
-      {
-        src: '/projects/pulsesafe/06-monitoring-center.png',
-        alt: 'PulseSafe emergency monitoring center live feed interface',
-        label: 'Emergency Monitoring Center Feed',
       },
     ],
     currentState: 'ExpoGo mobile prototype featuring accelerometer-based sudden movement detection, interactive emergency cancellation countdown timer, location and timestamp transmission, saved contact management, and central monitoring dashboard.',
@@ -174,11 +170,6 @@ export const projects: Project[] = [
         src: '/projects/phishreflex/04-telemetry.png',
         alt: 'PhishReflex telemetry interface',
         label: 'Security Telemetry & Reporting Engine',
-      },
-      {
-        src: '/projects/phishreflex/05-phishing-email.png',
-        alt: 'PhishReflex phishing email example',
-        label: 'AI-Generated Phishing Bait Example',
       },
     ],
     currentState: 'Functional cybersecurity training prototype with campaign deployment wizard, AI email bait generator, telemetry tracking, and gamified employee scoring.',
@@ -334,11 +325,6 @@ export const projects: Project[] = [
         src: '/projects/civictrack/04-my-grievances.png',
         alt: 'CivicTrack civilian grievance tracking',
         label: 'Civilian Grievance Tracking Dashboard',
-      },
-      {
-        src: '/projects/civictrack/05-officer-queue.png',
-        alt: 'CivicTrack officer queue management',
-        label: 'Department Officer Queue Management',
       },
       {
         src: '/projects/civictrack/06-officer-queue-detail.png',
