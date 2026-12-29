@@ -1,14 +1,11 @@
 "use client";
 
-import dynamic from "next/dynamic";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { Button } from "@/components/ui/Button";
-import { NearView } from "@/components/ui/NearView";
 import { site } from "@/lib/site";
+import FolderStage from "./FolderStage";
 import styles from "./resources.module.css";
-
-const Folder = dynamic(() => import("@/components/reactbits/Folder/Folder"), { ssr: false });
 
 // The folder paints these onto a canvas, which keeps flat colours, text and images only.
 const items = [
@@ -87,21 +84,12 @@ export default function FolderDesk() {
   return (
     <div>
       <div ref={ref} className={styles.stage}>
-        <NearView minHeight={Math.round(280 * fit.size)} className={styles.near}>
-          <div style={{ paddingTop: Math.round(64 * fit.size) }} className={styles.near}>
-            <Folder
-              items={items}
-              variant="glass"
-              theme="light"
-              color="#1f4fd8"
-              frost={0.55}
-              size={fit.size}
-              draggable={!fit.touch}
-              zoomOnClick={false}
-              onItemClick={onItemClick}
-            />
-          </div>
-        </NearView>
+        <FolderStage
+          items={items}
+          size={fit.size}
+          draggable={!fit.touch}
+          onItemClick={onItemClick}
+        />
       </div>
       <p className={styles.hint}>Open the folder and pick a sheet, or use these.</p>
       <div className={styles.links}>

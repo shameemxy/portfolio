@@ -1,7 +1,18 @@
 "use client";
 
+import { useEffect } from "react";
 import GlassSurface, { GlassLens } from "@/components/reactbits/GlassSurface/GlassSurface";
 import type { NavBox } from ".";
+
+/**
+ * The glass treats any canvas on the page as moving picture and redraws for ever while one is near.
+ * Marking them as glass furniture leaves them out of the refraction, so the engine can rest.
+ */
+function leaveOutCanvases() {
+  for (const canvas of document.getElementsByTagName("canvas")) {
+    if (!canvas.closest("[data-glass-stage]")) canvas.setAttribute("data-glass-stage", "");
+  }
+}
 
 type Props = { boxes: NavBox[]; lit: number; tone: "blue" | "light" };
 
@@ -11,6 +22,14 @@ type Props = { boxes: NavBox[]; lit: number; tone: "blue" | "light" };
  */
 export default function NavGlass({ boxes, lit, tone }: Props) {
   const blue = tone === "blue";
+
+  useEffect(() => {
+    leaveOutCanvases();
+    const added = new MutationObserver(leaveOutCanvases);
+    added.observe(document.body, { childList: true, subtree: true });
+    return () => added.disconnect();
+  }, []);
+
   return (
     <div className="nav-glass" aria-hidden="true" inert>
       <GlassSurface
