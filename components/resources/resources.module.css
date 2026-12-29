@@ -1,0 +1,93 @@
+.section {
+  padding-bottom: 40px;
+  overflow-x: clip;
+}
+
+.stage {
+  text-align: center;
+}
+
+.near {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+}
+
+.notes,
+.pass {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: calc(9px * var(--folder-scale)) calc(10px * var(--folder-scale));
+  text-align: left;
+}
+
+.notes {
+  gap: calc(6px * var(--folder-scale));
+  background-color: #fff;
+}
+
+.paperTitle {
+  margin-bottom: calc(4px * var(--folder-scale));
+  color: var(--ink);
+  font-size: max(13px, calc(12px * var(--folder-scale)));
+  line-height: 1.3;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.rule {
+  flex: none;
+  height: calc(4px * var(--folder-scale));
+  border-radius: 999px;
+  background-color: #dbe2ee;
+}
+
+.block {
+  flex: none;
+  height: calc(34px * var(--folder-scale));
+  border-radius: calc(5px * var(--folder-scale));
+  background-color: var(--sky-100);
+}
+
+.pass {
+  background-color: var(--cobalt-800);
+  color: #fff;
+}
+
+.passTitle {
+  font-size: max(15px, calc(15px * var(--folder-scale)));
+  line-height: 1.2;
+  font-weight: 500;
+}
+
+.passTear {
+  flex: none;
+  height: calc(2px * var(--folder-scale));
+  margin: auto 0 calc(9px * var(--folder-scale));
+  background-color: rgb(255 255 255 / 0.5);
+}
+
+.passBar {
+  flex: none;
+  height: calc(5px * var(--folder-scale));
+  margin-bottom: calc(5px * var(--folder-scale));
+  border-radius: 999px;
+  background-color: rgb(255 255 255 / 0.4);
+}
+
+.hint {
+  margin-top: 28px;
+  text-align: center;
+  color: var(--ink-3);
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 12px;
+}

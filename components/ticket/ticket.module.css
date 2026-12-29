@@ -1,0 +1,273 @@
+.section {
+  padding-top: 0;
+  scroll-margin-top: 80px;
+}
+
+.desk {
+  position: relative;
+  overflow: clip;
+  padding: 36px 14px 24px;
+  border-radius: var(--radius-panel);
+  background: linear-gradient(var(--mist), var(--sky-100));
+}
+
+.ticket {
+  --stub: 92px;
+  position: relative;
+  display: flex;
+  max-width: 760px;
+  height: 272px;
+  margin: 0 auto;
+  border-radius: 20px;
+  font-variant-numeric: tabular-nums;
+  scroll-margin-block: 120px;
+}
+
+.ticket:focus-visible {
+  outline-offset: 8px;
+}
+
+.piece {
+  position: relative;
+  height: 100%;
+  /* The filter sits outside the clipped paper, so the shadow follows the cut edge. */
+  filter: drop-shadow(0 1px 1px rgb(10 28 82 / 0.14)) drop-shadow(0 16px 18px rgb(10 28 82 / 0.16));
+}
+
+.main {
+  flex: 1;
+  min-width: 0;
+}
+
+.stub {
+  z-index: 1;
+  width: var(--stub);
+  flex: none;
+  transform-origin: 0 100%;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+  cursor: grab;
+}
+
+.stub:active {
+  cursor: grabbing;
+}
+
+.ticket[data-torn] .stub,
+.ticket[data-blank] .stub {
+  cursor: default;
+}
+
+.paper {
+  position: relative;
+  height: 100%;
+  overflow: hidden;
+}
+
+/* The stretched bridges reach left of the stub, so its paper is wider than its box. */
+.stubPaper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  overflow: visible;
+  background: #fff;
+  clip-path: inset(0);
+  box-shadow: -14px 0 0 #fff;
+  border-radius: 0 20px 20px 0;
+}
+
+.mainPaper {
+  display: flex;
+  flex-direction: column;
+  padding: 22px 18px 20px;
+  border-radius: 20px 0 0 20px;
+  background: linear-gradient(135deg, #2a63d6, var(--cobalt-600) 52%, var(--cobalt-800));
+  color: #fff;
+}
+
+.ticket[data-blank] .mainPaper {
+  background: linear-gradient(135deg, #6f94e4, #5478cf);
+}
+
+.watermark {
+  position: absolute;
+  top: 8%;
+  right: -70px;
+  width: 290px;
+  height: 290px;
+  color: #fff;
+  opacity: 0.08;
+  pointer-events: none;
+}
+
+.owner svg {
+  flex: none;
+}
+
+.owner {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.title {
+  margin-top: 20px;
+  font-size: 28px;
+  line-height: 34px;
+  letter-spacing: -0.025em;
+  font-weight: 420;
+}
+
+.facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 20px;
+  margin-top: 12px;
+  min-height: 38px;
+}
+
+.facts dt {
+  color: var(--sky-200);
+  font-size: 13px;
+  line-height: 18px;
+}
+
+.facts dd {
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 500;
+}
+
+.ghost {
+  width: 148px;
+  height: 12px;
+  margin-top: 6px;
+  border-radius: 999px;
+  background: rgb(255 255 255 / 0.22);
+}
+
+.note {
+  position: relative;
+  margin-top: auto;
+  padding-top: 12px;
+  border-top: 1px solid rgb(255 255 255 / 0.26);
+  color: var(--sky-100);
+  font-size: 13px;
+  line-height: 18px;
+}
+
+.code {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 196px;
+  margin-top: 6px;
+}
+
+.bars {
+  width: 24px;
+  height: 100%;
+  fill: var(--ink);
+}
+
+.id {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  color: var(--cobalt-800);
+  font-size: 15px;
+  line-height: 20px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+  text-align: center;
+  user-select: text;
+  -webkit-user-select: text;
+}
+
+.hint {
+  margin-top: 14px;
+  color: var(--ink-3);
+  font-size: 13px;
+  line-height: 18px;
+}
+
+.ticket[data-torn] .hint {
+  visibility: hidden;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 52px;
+}
+
+.off {
+  margin-top: 12px;
+  text-align: center;
+  color: var(--ink-2);
+  font-size: 14px;
+  line-height: 20px;
+}
+
+@media (min-width: 640px) {
+  .desk {
+    padding: 56px 40px 32px;
+  }
+
+  .ticket {
+    --stub: 184px;
+    height: 312px;
+  }
+
+  .mainPaper {
+    padding: 32px 36px 28px;
+  }
+
+  .owner {
+    font-size: 16px;
+  }
+
+  .title {
+    margin-top: 30px;
+    font-size: 48px;
+    line-height: 54px;
+  }
+
+  .facts {
+    gap: 4px 40px;
+    margin-top: 18px;
+  }
+
+  .facts dd {
+    font-size: 16px;
+    line-height: 22px;
+  }
+
+  .note {
+    padding-top: 16px;
+    font-size: 14px;
+    line-height: 20px;
+  }
+
+  .code {
+    gap: 22px;
+    height: 232px;
+  }
+
+  .bars {
+    width: 46px;
+  }
+
+  .id {
+    font-size: 18px;
+  }
+}
