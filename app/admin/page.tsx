@@ -21,6 +21,12 @@ const NOTICES: Record<string, string> = {
   unavailable: "Sign-in is not available right now.",
 };
 
+const PROBLEMS = {
+  "no-database": "No database is connected, so visits are not being counted.",
+  "no-tables": "The database has no tables yet. Run db/schema.sql in the Neon SQL editor, then reload.",
+  unreadable: "The figures could not be read. Reload to try again.",
+};
+
 export default async function AdminPage({ searchParams }: { searchParams: Promise<{ notice?: string | string[] }> }) {
   const view = await adminView((await cookies()).get(ADMIN_COOKIE)?.value);
   if (view.state === "closed") notFound();
@@ -58,9 +64,7 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
         <Figures stats={view.stats} />
       ) : (
         <p className={styles.card}>
-          {view.problem === "no-database"
-            ? "No database is connected, so visits are not being counted."
-            : "The figures could not be read. Reload to try again."}
+          {PROBLEMS[view.problem]}
         </p>
       )}
     </main>

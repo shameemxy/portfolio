@@ -10,6 +10,7 @@ import {
 import { underLimit } from "@/lib/server/rate-limit";
 import { clientAddress, originMatches, readText } from "@/lib/server/request";
 import { getStore } from "@/lib/server/store";
+import { isMissingTable, logStoreError } from "@/lib/server/store-errors";
 
 const TRIES = 5;
 const WINDOW = 15 * 60 * 1000;
@@ -48,8 +49,9 @@ export async function POST(request: Request) {
     const store = await getStore();
     if (store && !(await store.takeAdminTry(key, TRIES, WINDOW, new Date()))) return back("wait");
   } catch (error) {
-    console.error("Sign-in could not be counted:", error instanceof Error ? error.name : "unknown error");
-    return back("unavailable");
+    logStoreError("Sign-in could not be counted", error);
+    // Before the schema is applied the in-memory limit still holds, so the owner can sign in and be told.
+    if (!isMissingTable(error)) return back("unavailable");
   }
 
   if (!passwordMatches(secret, form.get("password") ?? "")) return back("wrong");

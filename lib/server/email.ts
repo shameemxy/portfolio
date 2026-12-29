@@ -1,5 +1,9 @@
 import { NEEDS } from "@/lib/intake-options";
+import { site } from "@/lib/site";
 import type { ContactMessage } from "./contact-schema";
+
+// Resend's test sender. It only delivers to the address the Resend account was opened with.
+const TEST_SENDER = "Portfolio <onboarding@resend.dev>";
 
 const ENTITIES: Record<string, string> = { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" };
 const escapeHtml = (text: string) => text.replace(/[&<>"']/g, (character) => ENTITIES[character]);
@@ -24,9 +28,9 @@ export function composeEmail(message: ContactMessage) {
 
 export async function emailMessage(id: string, message: ContactMessage): Promise<"sent" | "failed" | "off"> {
   const key = process.env.RESEND_API_KEY?.trim();
-  const from = process.env.CONTACT_FROM?.trim();
-  const to = process.env.CONTACT_TO?.trim();
-  if (!key || !from || !to) return "off";
+  if (!key) return "off";
+  const from = process.env.CONTACT_FROM?.trim() || TEST_SENDER;
+  const to = process.env.CONTACT_TO?.trim() || site.email;
 
   try {
     const response = await fetch("https://api.resend.com/emails", {

@@ -24,15 +24,20 @@ With no environment variables set, visits and messages are kept in `.data/`, whi
 
 ## Environment variables
 
-Names are listed in `.env.example`.
+Three are enough on Vercel:
 
-- `DATABASE_URL`: Neon connection string. Without it, data stays in `.data/`.
-- `VISITOR_SALT`: long random text used to hash visitor addresses. Required on Vercel.
+- `DATABASE_URL`: Neon connection string. Without it, visits are not counted on Vercel; locally, data stays in `.data/`.
 - `ADMIN_SECRET`: password for `/admin`, at least 16 characters. Without it the page does not exist.
 - `RESEND_API_KEY`: key for emailing contact messages.
-- `CONTACT_FROM`: sender address for those emails.
-- `CONTACT_TO`: where they are delivered. All three are needed for email to be sent.
+
+Optional overrides:
+
+- `VISITOR_SALT`: salt for hashing visitor addresses. When empty it is derived from `ADMIN_SECRET`, so on Vercel one of the two is needed for tickets and the contact form.
+- `CONTACT_FROM`: sender of contact emails. The default, `Portfolio <onboarding@resend.dev>`, is Resend's test sender and only delivers to the address the Resend account was opened with.
+- `CONTACT_TO`: where contact emails go. The default is the site's own address.
 - `NEXT_PUBLIC_SITE_URL`: public address, used for canonical and share links.
+
+Changes take effect on the next deploy.
 
 ## Database
 

@@ -5,6 +5,7 @@ import { emailMessage } from "@/lib/server/email";
 import { underLimit } from "@/lib/server/rate-limit";
 import { originMatches, readJson, senderHashes } from "@/lib/server/request";
 import { getStore } from "@/lib/server/store";
+import { logStoreError } from "@/lib/server/store-errors";
 
 const MAX_BYTES = 16 * 1024;
 const PER_SENDER = 5;
@@ -40,7 +41,7 @@ export async function POST(request: Request) {
 
   const hashes = senderHashes(request.headers);
   if (!hashes) {
-    console.error("Contact is off: VISITOR_SALT is not set");
+    console.error("Contact is off: set ADMIN_SECRET (16 characters or more) or VISITOR_SALT");
     return refuse(503, "The message was not sent because this form is not available right now.");
   }
   const tooMany = "That's several messages in the last hour, so this one was not sent.";
@@ -49,21 +50,24 @@ export async function POST(request: Request) {
   const { website: _unused, ...message } = parsed.data;
   const id = randomUUID();
   let saved = false;
-  const store = await getStore().catch(() => null);
+  const store = await getStore().catch((error) => {
+    logStoreError("The database could not be opened", error);
+    return null;
+  });
   if (store) {
     try {
       const row = { id, ...message, needs: message.needs.join(", "), senderHash: hashes.device };
       if ((await store.saveMessage(row, PER_SENDER, new Date())) === "limited") return refuse(429, tooMany);
       saved = true;
     } catch (error) {
-      console.error("Contact message could not be saved:", error instanceof Error ? error.name : "unknown error");
+      logStoreError("Contact message could not be saved", error);
     }
   }
 
   const email = await emailMessage(id, message);
   if (email === "sent" && saved) await store?.markEmailed(id).catch(() => undefined);
   if (!saved && email !== "sent") {
-    return refuse(503, "The message was not sent because it could not be saved.");
+    return refuse(503, "The message was not sent because this form is not working right now.");
   }
   return NextResponse.json(
     { status: "ok", delivery: email === "sent" ? "sent" : "saved" },

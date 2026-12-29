@@ -21,6 +21,15 @@ const nextConfig: NextConfig = {
   async headers() {
     return [{ source: "/:path*", headers: securityHeaders }];
   },
+  // Links into the previous version of the site.
+  async redirects() {
+    return [
+      { source: "/achievements", destination: "/#awards", permanent: true },
+      { source: "/work", destination: "/#work", permanent: true },
+      { source: "/work/pulsesafe", destination: "/work/pulsetrack", permanent: true },
+      { source: "/resume/Shameem_Muhammed_Resume.pdf", destination: "/Shameem_Muhammed_Resume.pdf", permanent: true },
+    ];
+  },
   async rewrites() {
     // Locally the Python function runs on its own port; on Vercel it is served from /api directly.
     return process.env.VERCEL

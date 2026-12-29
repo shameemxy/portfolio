@@ -1,6 +1,7 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { deviceHash, isAutomated, isPrefetch, originMatches, requestPlace } from "@/lib/server/request";
 import { getStore } from "@/lib/server/store";
+import { logStoreError } from "@/lib/server/store-errors";
 import { ticketId } from "@/lib/ticket-id";
 
 const COOKIE = "sm_visitor";
@@ -48,7 +49,7 @@ export async function POST(request: NextRequest) {
     });
     return response;
   } catch (error) {
-    console.error("Visit could not be recorded:", error instanceof Error ? error.name : "unknown error");
+    logStoreError("Visit could not be recorded", error);
     return reply({ status: "unavailable" });
   }
 }
