@@ -23,7 +23,7 @@ export default function Footer() {
         ))}
       </ul>
       <p>Built by Shameem Muhammed in Mangaluru.</p>
-      <p>A cookie remembers your ticket. Your address is only kept as a salted hash.</p>
+      <p>A cookie remembers your ticket. Your IP address is only kept as a salted hash.</p>
     </footer>
   );
 }
