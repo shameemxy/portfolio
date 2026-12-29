@@ -1,0 +1,185 @@
+.js {
+  display: block;
+}
+
+.stage {
+  height: 60vh;
+  height: 60svh;
+  min-height: 420px;
+  max-height: 640px;
+  margin-inline: calc(-1 * var(--gutter));
+}
+
+.fill {
+  height: 100%;
+}
+
+/* The component's own aspect ratio must not widen it past the stage. */
+.stage :global(.liquid-drag) {
+  aspect-ratio: auto;
+}
+
+.stage :global(.liquid-drag__arrow) {
+  width: 44px;
+  top: auto;
+  bottom: 20px;
+  transform: none;
+}
+
+.stage :global(.liquid-drag__prev) {
+  left: calc(50% - 52px);
+}
+
+.stage :global(.liquid-drag__next) {
+  right: calc(50% - 52px);
+}
+
+@media (min-width: 1024px) {
+  .stage {
+    height: 78vh;
+    height: 78svh;
+    min-height: 560px;
+    max-height: 860px;
+  }
+
+  .stage :global(.liquid-drag__arrow) {
+    top: 56%;
+    bottom: auto;
+  }
+
+  .stage :global(.liquid-drag__prev) {
+    left: 3%;
+  }
+
+  .stage :global(.liquid-drag__next) {
+    right: 3%;
+  }
+}
+
+.names {
+  max-width: var(--width-wide);
+  margin: 20px auto 0;
+}
+
+.names ul {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+}
+
+.name {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 12px;
+  border-radius: var(--radius-pill);
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--ink-2);
+  transition:
+    background-color var(--fast) var(--ease),
+    color var(--fast) var(--ease);
+}
+
+.name:hover {
+  background: var(--mist);
+  color: var(--ink);
+}
+
+.name[data-active] {
+  background: var(--black-button);
+  color: #fff;
+}
+
+.dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1px rgb(16 19 26 / 0.16);
+}
+
+.detail {
+  display: grid;
+  gap: 16px;
+  max-width: var(--width-content);
+  margin: 32px auto 0;
+}
+
+.summary {
+  margin-top: 8px;
+  color: var(--ink-2);
+  font-size: 17px;
+  line-height: 27px;
+}
+
+.stack {
+  color: var(--ink-3);
+  font-size: 14px;
+  line-height: 22px;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+@media (min-width: 768px) {
+  .detail {
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+    gap: 56px;
+    /* Holds the height of the longest summary, so the page does not jump between slides. */
+    min-height: 140px;
+  }
+}
+
+@media (max-width: 767px) {
+  .detail {
+    min-height: 330px;
+    align-content: start;
+  }
+}
+
+.list {
+  display: grid;
+  gap: 16px;
+  max-width: var(--width-content);
+  margin-inline: auto;
+}
+
+.list li {
+  display: grid;
+  gap: 16px;
+  padding: 20px;
+  border-radius: var(--radius-card);
+}
+
+.list img {
+  width: 100%;
+  height: auto;
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 20px;
+  margin-top: 8px;
+}
+
+.links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+@media (min-width: 768px) {
+  .list li {
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+  }
+}
