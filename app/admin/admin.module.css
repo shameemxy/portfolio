@@ -1,0 +1,143 @@
+.page,
+.signin {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 48px 20px 72px;
+  color: var(--ink, #10131a);
+  font-size: 16px;
+  line-height: 25px;
+}
+.signin {
+  max-width: 400px;
+  padding-top: 112px;
+}
+.page h1,
+.signin h1 {
+  font-size: 32px;
+  line-height: 40px;
+  font-weight: 420;
+  letter-spacing: -0.015em;
+}
+.page h2 {
+  font-size: 16px;
+  font-weight: 500;
+}
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+.card {
+  background: linear-gradient(var(--mist, #f4f7fc), #edf1f8);
+  border-radius: 24px;
+  padding: 24px;
+  min-width: 0;
+}
+.signin form,
+form.card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.card input[type="password"] {
+  height: 44px;
+  border: 1px solid var(--line, #e3e8f1);
+  border-radius: 14px;
+  background: #fff;
+  padding: 0 14px;
+  font: inherit;
+}
+.page button,
+.signin button {
+  min-height: 44px;
+  padding: 0 20px;
+  border: 0;
+  border-radius: 999px;
+  background: #12141a;
+  color: #fff;
+  font: inherit;
+  cursor: pointer;
+}
+.page button:focus-visible,
+.signin button:focus-visible,
+.signin input:focus-visible {
+  outline: 2px solid var(--cobalt-600, #1f4fd8);
+  outline-offset: 2px;
+}
+.notice {
+  color: #a3232a;
+  font-size: 14px;
+}
+.quiet {
+  color: var(--ink-3, #646c7c);
+  font-size: 14px;
+  margin-top: 12px;
+}
+.totals,
+.places {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+}
+.totals dt {
+  color: var(--ink-2, #454c5a);
+  font-size: 14px;
+}
+.totals dd {
+  margin: 4px 0 0;
+  font-size: 40px;
+  line-height: 48px;
+  font-variant-numeric: tabular-nums;
+}
+.traffic {
+  margin: 16px 0;
+}
+.trafficHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+.switch {
+  display: flex;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 999px;
+  background: #fff;
+}
+.page .switch button {
+  background: transparent;
+  color: var(--ink-2, #454c5a);
+}
+.page .switch button[aria-pressed="true"] {
+  background: #12141a;
+  color: #fff;
+}
+.traffic > :global(.activity-ribbon) {
+  width: 100% !important;
+}
+.places ol {
+  list-style: none;
+  margin: 12px 0 0;
+  padding: 0;
+}
+.places li {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 0;
+  border-top: 1px solid var(--line, #e3e8f1);
+  font-variant-numeric: tabular-nums;
+}
+.hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
