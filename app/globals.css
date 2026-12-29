@@ -1,0 +1,293 @@
+@import "tailwindcss";
+
+:root {
+  --paper: #ffffff;
+  --mist: #f4f7fc;
+  --line: #e3e8f1;
+  --ink: #10131a;
+  --ink-2: #454c5a;
+  --ink-3: #646c7c; /* smallest grey allowed for text */
+  --cobalt-950: #0a1c52;
+  --cobalt-800: #11358f;
+  --cobalt-600: #1f4fd8;
+  --cobalt-400: #5d8df0;
+  --sky-200: #cfe0fb;
+  --sky-100: #e6effd;
+  --black-button: #12141a;
+
+  --radius-pill: 999px;
+  --radius-panel: 28px;
+  --radius-card: 24px;
+  --radius-row: 14px;
+  --radius-small: 10px;
+
+  --width-content: 960px;
+  --width-wide: 1200px;
+  --gutter: 20px;
+  --section-pad: 72px;
+
+  --hero-sky: linear-gradient(#0f3fa6, #2a63d6 52%, #86aef2 82%, #ffffff);
+  --deep-blue: radial-gradient(#1d4fd0, #0a1c52);
+  --card-surface: linear-gradient(#f7f8fb, #edf1f8);
+  --shadow-float: 0 32px 64px -28px rgb(5 20 60 / 0.55), 0 2px 6px rgb(5 20 60 / 0.1);
+
+  --ease: cubic-bezier(0.22, 0.8, 0.24, 1);
+  --fast: 200ms;
+  --slow: 500ms;
+}
+
+@media (min-width: 768px) {
+  :root {
+    --gutter: 32px;
+    --section-pad: 112px;
+  }
+}
+
+@theme inline {
+  --color-paper: var(--paper);
+  --color-mist: var(--mist);
+  --color-line: var(--line);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-ink-3: var(--ink-3);
+  --color-cobalt-950: var(--cobalt-950);
+  --color-cobalt-800: var(--cobalt-800);
+  --color-cobalt-600: var(--cobalt-600);
+  --color-cobalt-400: var(--cobalt-400);
+  --color-sky-200: var(--sky-200);
+  --color-sky-100: var(--sky-100);
+  --font-sans: var(--font-geist-sans), system-ui, sans-serif;
+  --font-terminal: var(--font-jetbrains), ui-monospace, monospace;
+  --radius-panel: 28px;
+  --radius-card: 24px;
+  --radius-row: 14px;
+  --radius-small: 10px;
+  --ease-soft: cubic-bezier(0.22, 0.8, 0.24, 1);
+}
+
+@layer base {
+  html {
+    color-scheme: light;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--font-geist-sans), system-ui, sans-serif;
+    font-size: 16px;
+    line-height: 25px;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1 {
+    font-size: clamp(36px, 4.2vw, 56px);
+    line-height: 1.1;
+    font-weight: 450;
+    letter-spacing: -0.025em;
+    text-wrap: balance;
+  }
+
+  h2 {
+    font-size: 26px;
+    line-height: 33px;
+    font-weight: 420;
+    letter-spacing: -0.015em;
+    text-wrap: balance;
+  }
+
+  @media (min-width: 768px) {
+    h2 {
+      font-size: 32px;
+      line-height: 40px;
+    }
+  }
+
+  h3 {
+    font-size: 24px;
+    line-height: 30px;
+    font-weight: 450;
+    letter-spacing: -0.01em;
+  }
+
+  small {
+    font-size: 14px;
+    line-height: 20px;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  code,
+  kbd,
+  samp,
+  pre {
+    font-family: inherit;
+  }
+
+  button:not(:disabled),
+  [role="button"] {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--cobalt-600);
+    outline-offset: 3px;
+  }
+
+  /* Put .on-blue on any dark or cobalt surface. */
+  .on-blue :focus-visible {
+    outline-color: #fff;
+  }
+
+  ::selection {
+    background: var(--sky-200);
+    color: var(--ink);
+  }
+}
+
+@layer components {
+  .section {
+    position: relative;
+    padding-block: var(--section-pad);
+    padding-inline: var(--gutter);
+  }
+
+  .wrap,
+  .wrap-wide {
+    width: 100%;
+    max-width: var(--width-content);
+    margin-inline: auto;
+  }
+
+  .wrap-wide {
+    max-width: var(--width-wide);
+  }
+
+  .section-heading {
+    text-align: center;
+    max-width: 720px;
+    margin: 0 auto 48px;
+  }
+
+  .section-heading > span {
+    display: block;
+  }
+
+  .section-heading-lead {
+    color: var(--ink-3);
+  }
+
+  .on-blue .section-heading-lead {
+    color: var(--sky-200);
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 0 20px;
+    border: 1px solid transparent;
+    border-radius: var(--radius-pill);
+    font-size: 14px;
+    line-height: 20px;
+    font-weight: 500;
+    white-space: nowrap;
+    transition:
+      background-color var(--fast) var(--ease),
+      transform var(--fast) var(--ease),
+      box-shadow var(--fast) var(--ease);
+  }
+
+  .btn:active {
+    transform: scale(0.98);
+  }
+
+  .btn:disabled,
+  .btn[aria-disabled="true"] {
+    opacity: 0.5;
+    cursor: default;
+  }
+
+  .btn-primary {
+    background: var(--black-button);
+    color: #fff;
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.18),
+      0 10px 20px -12px rgb(5 10 30 / 0.55);
+  }
+
+  .btn-primary:hover {
+    background: #252935;
+  }
+
+  .btn-white {
+    background: #fff;
+    color: var(--ink);
+    box-shadow: 0 10px 24px -14px rgb(5 20 60 / 0.6);
+  }
+
+  .btn-white:hover {
+    background: var(--sky-100);
+  }
+
+  /* For cobalt surfaces only: white text needs blue behind it. */
+  .btn-glass {
+    background: rgb(255 255 255 / 0.14);
+    border-color: rgb(255 255 255 / 0.28);
+    color: #fff;
+    backdrop-filter: blur(14px) saturate(1.4);
+    -webkit-backdrop-filter: blur(14px) saturate(1.4);
+  }
+
+  .btn-glass:hover {
+    background: rgb(255 255 255 / 0.24);
+  }
+
+  .btn-quiet {
+    background: var(--mist);
+    color: var(--ink);
+  }
+
+  .btn-quiet:hover {
+    background: var(--sky-100);
+  }
+
+  .card {
+    background: var(--card-surface);
+    border-radius: var(--radius-card);
+  }
+
+  .card-float {
+    background: #fff;
+    border-radius: var(--radius-card);
+    box-shadow: var(--shadow-float);
+  }
+
+  .card-title {
+    font-size: 24px;
+    line-height: 30px;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    animation-delay: 0ms !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
+    scroll-behavior: auto !important;
+  }
+}
