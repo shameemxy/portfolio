@@ -1,9 +1,29 @@
+import { Mark } from "@/components/brand/Mark";
 import { site } from "@/lib/site";
+import "./footer.css";
+
+const links = [
+  { label: "GitHub", href: site.github },
+  { label: "LinkedIn", href: site.linkedin },
+  { label: "Resume", href: site.resume },
+];
 
 export default function Footer() {
   return (
-    <footer className="section text-center">
-      <p>{site.name}</p>
+    <footer className="foot">
+      <Mark size={32} />
+      <a className="foot-email" href={`mailto:${site.email}`}>
+        {site.email}
+      </a>
+      <ul>
+        {links.map((link) => (
+          <li key={link.label}>
+            <a href={link.href}>{link.label}</a>
+          </li>
+        ))}
+      </ul>
+      <p>Built by Shameem Muhammed in Mangaluru.</p>
+      <p>A cookie remembers your ticket. Your address is only kept as a salted hash.</p>
     </footer>
   );
 }

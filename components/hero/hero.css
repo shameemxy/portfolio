@@ -1,0 +1,125 @@
+.hero {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 640px;
+  min-height: clamp(640px, 100svh, 940px);
+  padding: 104px var(--gutter) 40px;
+  color: #fff;
+  text-align: center;
+  isolation: isolate;
+}
+
+.hero-sky {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  background: var(--hero-sky);
+}
+
+/* Soft light: plain gradients, so nothing is blurred at paint time and nothing moves. */
+.hero-sky span {
+  position: absolute;
+  background: radial-gradient(closest-side, rgb(255 255 255 / var(--a)), rgb(255 255 255 / 0));
+}
+
+.hero-sky span:nth-child(1) {
+  --a: 0.2;
+  top: -14%;
+  right: -18%;
+  width: 70%;
+  height: 58%;
+}
+
+.hero-sky span:nth-child(2) {
+  --a: 0.42;
+  bottom: 8%;
+  left: -24%;
+  width: 82%;
+  height: 34%;
+}
+
+.hero-sky span:nth-child(3) {
+  --a: 0.55;
+  bottom: -2%;
+  right: -20%;
+  width: 78%;
+  height: 30%;
+}
+
+.hero-copy {
+  max-width: 860px;
+  margin-inline: auto;
+}
+
+.hero-copy p {
+  max-width: 500px;
+  margin: 18px auto 0;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 28px;
+}
+
+.hero-work {
+  margin-top: auto;
+  padding-top: 24px;
+}
+
+/* Height is held before the cards mount. */
+.hero-cards {
+  min-height: clamp(192px, 34vw + 72px, 336px);
+  overflow: visible;
+}
+
+.hero-cards .bounce-cards {
+  max-width: 100%;
+}
+
+.hero-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  column-gap: 4px;
+  margin-top: 8px;
+  color: var(--ink-2);
+  font-size: 13px;
+}
+
+.hero-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+  padding: 0 10px;
+  border-radius: var(--radius-pill);
+}
+
+.hero-links a:hover {
+  background: var(--sky-100);
+  color: var(--ink);
+}
+
+.on-blue .hero-links :focus-visible {
+  outline-color: var(--cobalt-600);
+}
+
+@media (min-width: 768px) {
+  .hero {
+    padding-top: 128px;
+  }
+}
+
+@media (max-width: 767px) {
+  .hero-links {
+    column-gap: 0;
+  }
+
+  .hero-links a {
+    padding: 0 7px;
+  }
+}

@@ -1,0 +1,220 @@
+.svc {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas: "stage" "rows" "cta";
+  gap: 24px;
+  max-width: 1080px;
+  margin-inline: auto;
+}
+
+.svc-rows {
+  grid-area: rows;
+  display: grid;
+  gap: 8px;
+  align-content: center;
+}
+
+.svc-row {
+  position: relative;
+  padding: 16px 20px;
+  border-radius: var(--radius-row);
+  transition: background-color var(--fast) var(--ease);
+}
+
+.svc-row:hover {
+  background: var(--mist);
+}
+
+.svc-row[data-active] {
+  background: var(--card-surface);
+}
+
+.svc-row h3 {
+  font-size: 20px;
+  line-height: 26px;
+}
+
+/* The whole row presses the title. */
+.svc-row h3 button::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius-row);
+}
+
+.svc-row h3 button {
+  font: inherit;
+  text-align: left;
+}
+
+.svc-row p {
+  margin-top: 4px;
+  color: var(--ink-2);
+  font-size: 15px;
+  line-height: 23px;
+}
+
+.svc-live {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 16px;
+}
+
+.svc-live a {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+  color: var(--cobalt-600);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.svc-stage {
+  grid-area: stage;
+  /* The deck takes the gutters on phones so the cards keep their real size. */
+  margin-inline: calc(var(--gutter) * -1);
+  height: 388px;
+  overflow-x: clip;
+}
+
+.svc-near,
+.svc-deck {
+  width: 100%;
+  height: 100%;
+}
+
+.svc-still {
+  width: 296px;
+  max-width: calc(100% - 40px);
+  height: 320px;
+  margin: 50px auto 0;
+  overflow: hidden;
+  border-radius: 24px;
+  box-shadow: var(--shadow-float);
+}
+
+.svc-cta {
+  grid-area: cta;
+  display: flex;
+  justify-content: center;
+}
+
+/* The card is cobalt whatever the deck's theme says. */
+.svc-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  height: 100%;
+  padding: 20px;
+  background: linear-gradient(160deg, #2a63d6, var(--cobalt-800));
+  color: #fff;
+  text-align: left;
+}
+
+.svc-panel-title {
+  font-size: 22px;
+  line-height: 28px;
+  font-weight: 450;
+  letter-spacing: -0.01em;
+}
+
+.svc-panel-note {
+  margin-top: auto;
+  color: var(--sky-100);
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.svc-shot {
+  display: block;
+  width: 100%;
+  min-height: 0;
+  flex: 1;
+  object-fit: cover;
+  object-position: top;
+  border-radius: var(--radius-row);
+  background: #fff;
+}
+
+.svc-checks {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: space-around;
+  min-height: 0;
+  padding: 6px 14px;
+  border-radius: var(--radius-row);
+  background: #fff;
+  color: var(--ink);
+  font-size: 15px;
+  line-height: 20px;
+}
+
+.svc-checks li {
+  display: flex;
+  gap: 10px;
+}
+
+.svc-checks svg {
+  flex: none;
+  color: var(--cobalt-600);
+}
+
+.svc-checks small {
+  display: block;
+  color: var(--ink-3);
+  font-size: 13px;
+  line-height: 18px;
+}
+
+.svc-browser {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+  overflow: hidden;
+  border-radius: var(--radius-row);
+  background: #fff;
+}
+
+.svc-address {
+  margin: 8px;
+  padding: 6px 14px;
+  border-radius: var(--radius-pill);
+  background: var(--mist);
+  color: var(--ink);
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.svc-browser .svc-shot {
+  border-radius: 0;
+  background: #000;
+}
+
+@media (min-width: 768px) {
+  .svc {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    grid-template-areas: "rows stage" "cta cta";
+    column-gap: 32px;
+    row-gap: 40px;
+  }
+
+  .svc-stage {
+    margin-inline: 0;
+    height: auto;
+    min-height: 540px;
+  }
+
+  .svc-still {
+    width: 460px;
+    height: 388px;
+    margin-top: 90px;
+  }
+
+  .svc-panel {
+    padding: 24px;
+  }
+}

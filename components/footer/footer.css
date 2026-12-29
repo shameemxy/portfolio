@@ -1,0 +1,46 @@
+.foot {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 72px var(--gutter) 48px;
+  text-align: center;
+}
+
+.foot-email {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-top: 28px;
+  padding: 0 24px;
+  border-radius: var(--radius-pill);
+  background: var(--mist);
+  transition: background-color var(--fast) var(--ease);
+}
+
+.foot-email:hover {
+  background: var(--sky-100);
+}
+
+.foot ul {
+  display: flex;
+  gap: 8px;
+  margin: 16px 0 32px;
+}
+
+.foot ul a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 14px;
+}
+
+.foot ul a:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.foot p {
+  color: var(--ink-3);
+  font-size: 13px;
+  line-height: 20px;
+}
