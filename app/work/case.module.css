@@ -30,10 +30,6 @@
   padding: 40px var(--gutter) 24px;
 }
 
-.hero[data-type-only] {
-  padding-block: 72px 96px;
-}
-
 .intro {
   max-width: 720px;
   margin: 0 auto;
@@ -87,15 +83,6 @@
   }
 }
 
-.proof .stage {
-  margin-bottom: 12px;
-  font-size: clamp(28px, 4.2vw, 40px);
-  line-height: 1.18;
-  font-weight: 420;
-  letter-spacing: -0.02em;
-  text-wrap: pretty;
-}
-
 .stack {
   color: var(--ink-2);
 }
@@ -146,7 +133,7 @@
   }
 }
 
-.gallery button {
+.gallery figure > button {
   display: block;
   width: 100%;
   overflow: hidden;
@@ -158,12 +145,12 @@
 }
 
 @media (min-width: 768px) {
-  .gallery button {
+  .gallery figure > button {
     border-radius: var(--radius-card);
   }
 }
 
-.gallery img {
+.gallery figure img {
   display: block;
   width: 100%;
   height: auto;

@@ -43,9 +43,6 @@ export default async function CasePage({ params }: Props) {
   const at = projects.indexOf(project);
   const previous = projects[(at + projects.length - 1) % projects.length];
   const next = projects[(at + 1) % projects.length];
-  // Without screenshots the page is set in type only.
-  const typeOnly = project.shots.length === 0;
-  const [stage, ...rest] = project.proof;
 
   return (
     <>
@@ -60,7 +57,7 @@ export default async function CasePage({ params }: Props) {
       </header>
 
       <main>
-        <div className={styles.hero} style={{ background: project.tint }} data-type-only={typeOnly || undefined}>
+        <div className={styles.hero} style={{ background: project.tint }}>
           <div className={styles.intro}>
             <h1>{project.name}</h1>
             <p>{project.summary}</p>
@@ -82,42 +79,31 @@ export default async function CasePage({ params }: Props) {
               ) : null}
             </div>
           </div>
-          {typeOnly ? null : (
-            <Image
-              className={styles.cover}
-              src={project.workImage}
-              width={2200}
-              height={1467}
-              alt={`${project.name} screens`}
-              sizes="(min-width: 1104px) 1040px, 100vw"
-              quality={88}
-              priority
-            />
-          )}
+          <Image
+            className={styles.cover}
+            src={project.workImage}
+            width={2200}
+            height={1467}
+            alt={`${project.name} screens`}
+            sizes="(min-width: 1104px) 1040px, 100vw"
+            quality={88}
+            priority
+          />
         </div>
 
         <section className={styles.block} aria-labelledby="proves">
           <h2 id="proves">What it proves</h2>
           <div className={styles.proof}>
-            {typeOnly ? (
-              <>
-                <p className={styles.stage}>{stage}</p>
-                {rest.map((line) => (
-                  <p key={line}>{line}</p>
-                ))}
-              </>
-            ) : (
-              project.proof.map((line) => <p key={line}>{line}</p>)
-            )}
+            {project.proof.map((line) => (
+              <p key={line}>{line}</p>
+            ))}
           </div>
         </section>
 
-        {typeOnly ? null : (
-          <section className={`${styles.block} ${styles.gallery}`} aria-labelledby="screens">
-            <h2 id="screens">Screens</h2>
-            <Gallery shots={project.shots} />
-          </section>
-        )}
+        <section className={`${styles.block} ${styles.gallery}`} aria-labelledby="screens">
+          <h2 id="screens">Screens</h2>
+          <Gallery shots={project.shots} />
+        </section>
 
         <section className={styles.block} aria-labelledby="stack">
           <h2 id="stack">Stack</h2>

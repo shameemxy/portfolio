@@ -47,5 +47,8 @@ export const shots: Record<ProjectSlug, Shot[]> = {
     { src: "/images/projects/classtrack/05-parent.webp", width: 2000, height: 1250, alt: "ClassTrack parent view showing a child's attendance, marks and homework", caption: "Parent view" },
     { src: "/images/projects/classtrack/06-mobile.webp", width: 780, height: 1688, alt: "ClassTrack attendance register on a phone", caption: "On a phone" },
   ],
-  "beary-ai": [],
+  "beary-ai": [
+    { src: "/images/projects/beary-ai/01-intro.webp", width: 2000, height: 1250, alt: "Beary AI introductory site with the headline \"Give the Beary voice a place in history\" over a coastal courtyard house", caption: "Introductory site" },
+    { src: "/images/projects/beary-ai/02-lexicon.webp", width: 2000, height: 1178, alt: "Beary AI lexicon preview with a card for the word umma, meaning mother, beside a list of Beary words in Latin and Kannada script", caption: "Lexicon preview" },
+  ],
 };
