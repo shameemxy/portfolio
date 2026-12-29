@@ -1,0 +1,113 @@
+.js {
+  display: block;
+}
+
+.stage {
+  height: 340px;
+  margin-inline: calc(-1 * var(--gutter));
+}
+
+.fill {
+  height: 100%;
+}
+
+@media (min-width: 700px) {
+  .stage {
+    height: 480px;
+    margin-inline: calc(50% - 50vw + 8px);
+  }
+}
+
+/* The component's caption defaults are small and faint. */
+.stage :global(.circular-carousel__caption) {
+  bottom: 0;
+}
+
+.stage :global(.circular-carousel__title) {
+  font-size: 16px;
+  line-height: 22px;
+  text-align: center;
+}
+
+.stage :global(.circular-carousel__subtitle) {
+  font-size: 14px;
+  opacity: 1;
+  color: var(--ink-3);
+}
+
+.stage :global(.circular-carousel__count) {
+  font-size: 13px;
+  opacity: 1;
+  color: var(--ink-3);
+}
+
+.stage :global(.circular-carousel__tile) {
+  cursor: zoom-in;
+}
+
+/* Tall photographs are cropped to the card: keep the certificate and trophy in frame. */
+.stage :global(img[src$="nirmaan-26-second-prize.webp"]) {
+  object-position: 50% 55%;
+}
+
+.stage :global(img[src$="sih-2026-certificate.webp"]) {
+  object-position: 50% 53%;
+}
+
+.hint {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px 16px;
+  margin-top: 16px;
+  color: var(--ink-3);
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.list {
+  margin-top: 56px;
+}
+
+.list li {
+  display: grid;
+  gap: 2px 24px;
+  padding: 14px 0;
+  border-top: 1px solid var(--line);
+}
+
+.result {
+  font-weight: 500;
+}
+
+.event {
+  color: var(--ink-2);
+}
+
+.meta {
+  color: var(--ink-3);
+  font-size: 14px;
+}
+
+@media (min-width: 768px) {
+  .list li {
+    grid-template-columns: 200px minmax(0, 1fr) 240px;
+    align-items: baseline;
+  }
+
+  .meta {
+    text-align: right;
+  }
+}
+
+.plain {
+  display: grid;
+  gap: 24px;
+}
+
+.plain img {
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius-row);
+}
