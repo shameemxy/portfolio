@@ -1,0 +1,658 @@
+/* A beige desk computer seen from the front, lit from above. */
+.machine {
+  position: relative;
+  isolation: isolate;
+  --shell-hi: #faf7ef;
+  --shell: #e9e4d7;
+  --shell-mid: #ded8c8;
+  --shell-lo: #c3bca9;
+  --shell-edge: #a9a290;
+  --shell-ink: #3b382f;
+  max-width: 1076px;
+  margin-inline: auto;
+}
+
+.case {
+  position: relative;
+  padding: 10px 10px 18px;
+  border-radius: 24px;
+  background: linear-gradient(175deg, var(--shell-hi), var(--shell) 14%, var(--shell-mid) 78%, #d2cbb9);
+  box-shadow:
+    inset 0 2px 1px #fff,
+    inset 0 -6px 8px -3px rgb(90 80 55 / 0.28),
+    inset 3px 0 4px -2px rgb(255 255 255 / 0.9),
+    inset -4px 0 6px -3px rgb(90 80 55 / 0.3),
+    0 0 0 1px rgb(120 108 80 / 0.22),
+    0 34px 50px -30px rgb(30 34 60 / 0.45),
+    0 8px 16px -10px rgb(30 34 60 / 0.25);
+  transition: box-shadow var(--fast) var(--ease);
+}
+
+.machine[data-dragging] .case {
+  box-shadow:
+    0 0 0 3px var(--cobalt-600),
+    0 34px 50px -30px rgb(30 34 60 / 0.45);
+}
+
+.bezel {
+  padding: 8px;
+  border-radius: 18px;
+  background: linear-gradient(180deg, #bcb5a2, #d3cdbc 40%, #e4dfd0);
+  box-shadow:
+    inset 0 5px 9px rgb(70 60 38 / 0.38),
+    inset 0 -2px 1px rgb(255 255 255 / 0.85),
+    0 1px 0 rgb(255 255 255 / 0.9);
+}
+
+/* ---- screen ---- */
+.screen {
+  --glow: #d9f7ec;
+  --dim: #86bdb2;
+  --rule: #1f4a4c;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: 12px;
+  border-radius: 14px;
+  border: 3px solid #1b1d1c;
+  background: radial-gradient(130% 110% at 50% 40%, #0d272b, #08191d 60%, #041014);
+  color: var(--glow);
+  font-size: 13px;
+  line-height: 20px;
+  text-shadow: 0 0 6px rgb(120 240 200 / 0.22);
+  scroll-margin-top: 88px;
+}
+
+/* Faint scanlines, then the curve of the glass: dark corners and one soft reflection. */
+.screen::before,
+.screen::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.screen::before {
+  background: repeating-linear-gradient(rgb(0 0 0 / 0) 0 2px, rgb(0 0 0 / 0.11) 2px 3px);
+}
+
+.screen::after {
+  border-radius: inherit;
+  background: linear-gradient(168deg, rgb(255 255 255 / 0.075), rgb(255 255 255 / 0.018) 26%, transparent 26.4%);
+  box-shadow:
+    inset 0 0 70px rgb(0 0 0 / 0.55),
+    inset 0 0 14px rgb(0 0 0 / 0.6),
+    inset 0 1px 0 rgb(255 255 255 / 0.1);
+}
+
+.top {
+  display: grid;
+  gap: 12px;
+}
+
+.pane {
+  position: relative;
+  aspect-ratio: 64 / 40;
+  min-width: 0;
+  align-self: start;
+  border-radius: 6px;
+  background: #061316;
+  box-shadow: 0 0 0 1px var(--rule);
+  overflow: hidden;
+}
+
+.canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.idle {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8%;
+}
+
+.idleMark {
+  height: 62%;
+  fill: #4f9f8f;
+  filter: drop-shadow(0 0 6px rgb(90 220 180 / 0.35));
+}
+
+.idleText {
+  color: var(--glow);
+  font-size: 14px;
+}
+
+.banner {
+  position: absolute;
+  inset: auto 8px 8px;
+  padding: 8px 10px;
+  border: 1px solid #c4705c;
+  border-radius: 6px;
+  background: #2a1512;
+  color: #ffc7b8;
+  text-shadow: none;
+}
+
+.info {
+  position: relative;
+  min-width: 0;
+  margin-top: 9px;
+  padding: 16px 12px 12px;
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+}
+
+.infoTitle {
+  position: absolute;
+  top: -10px;
+  left: 10px;
+  padding: 0 6px;
+  background: #0a1f23;
+  color: var(--dim);
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 13ch minmax(0, 1fr);
+  column-gap: 8px;
+}
+
+.row dt {
+  color: var(--dim);
+}
+
+.row dd {
+  overflow-wrap: anywhere;
+}
+
+.result,
+.hint {
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px dashed var(--rule);
+}
+
+.hint {
+  color: var(--dim);
+}
+
+.log {
+  height: 96px;
+  margin-top: 12px;
+  padding: 8px 2px 0;
+  border-top: 1px solid var(--rule);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--rule) transparent;
+}
+
+.log p {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.log p[data-kind="echo"] {
+  color: #fff;
+}
+
+.log p[data-kind="error"] {
+  color: #ffc7b8;
+}
+
+.log a {
+  text-decoration: underline;
+  text-decoration-color: #3f7c74;
+  text-underline-offset: 3px;
+}
+
+.screen :focus-visible {
+  outline: 2px solid #9ff0d4;
+  outline-offset: -2px;
+}
+
+.prompt {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 6px;
+  padding: 0 10px;
+  border-radius: 6px;
+  background: rgb(150 240 210 / 0.07);
+}
+
+.prompt:focus-within {
+  box-shadow: 0 0 0 1px #6fd3b4;
+}
+
+.prompt input {
+  flex: 1;
+  min-width: 0;
+  min-height: 40px;
+  border: 0;
+  background: transparent;
+  color: #fff;
+  caret-color: #9ff0d4;
+  font: inherit;
+  font-size: 16px;
+}
+
+.prompt input:focus-visible {
+  outline: none;
+}
+
+.prompt input::placeholder {
+  color: var(--dim);
+}
+
+/* ---- chin: badge, ticket drive, vents and power light ---- */
+.chin {
+  display: flex;
+  justify-content: center;
+  padding-top: 16px;
+}
+
+.badge,
+.lamp {
+  display: none;
+}
+
+.drive {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+}
+
+.slot {
+  position: relative;
+  z-index: 2;
+  width: min(330px, 92%);
+  height: 18px;
+  border-radius: 9px;
+  background: linear-gradient(#c9c2b0, #e8e3d5);
+  box-shadow:
+    inset 0 2px 3px rgb(70 60 38 / 0.35),
+    0 1px 0 #fff;
+}
+
+.slot i {
+  position: absolute;
+  inset: 6px 14px;
+  border-radius: 3px;
+  background: #15140f;
+  box-shadow: 0 1px 0 rgb(255 255 255 / 0.6);
+}
+
+/* The paper rises from here and disappears at the mouth of the slot. */
+.feedPath {
+  position: absolute;
+  top: 9px;
+  z-index: 3;
+  width: 270px;
+  max-width: 80%;
+  height: 74px;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.paper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 56px;
+  border: 1px solid var(--line);
+  border-radius: 8px 8px 4px 4px;
+  background: #fff;
+  color: var(--cobalt-600);
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  box-shadow: 0 6px 14px -6px rgb(40 35 20 / 0.45);
+  animation: insert 1000ms var(--ease) both;
+}
+
+@keyframes insert {
+  0% {
+    transform: translateY(24px);
+    opacity: 0;
+  }
+  22%,
+  55% {
+    transform: translateY(8px);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-100%);
+  }
+}
+
+.controls {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  width: min(360px, 100%);
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.controls > :last-child,
+.keys > :last-child {
+  grid-column: 1 / -1;
+}
+
+.button,
+.key {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 18px;
+  color: var(--shell-ink);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 20px;
+  cursor: pointer;
+  transition:
+    transform var(--fast) var(--ease),
+    box-shadow var(--fast) var(--ease);
+}
+
+.button {
+  position: relative;
+  border-radius: 10px;
+  background: linear-gradient(#f9f6ee, #e2dccc);
+  box-shadow:
+    inset 0 1px 0 #fff,
+    0 0 0 1px rgb(110 98 70 / 0.3),
+    0 3px 0 var(--shell-edge),
+    0 6px 8px -4px rgb(60 50 30 / 0.35);
+}
+
+.button:not(:disabled):active,
+.key:active {
+  transform: translateY(2px);
+  box-shadow:
+    inset 0 1px 0 #fff,
+    0 0 0 1px rgb(110 98 70 / 0.3),
+    0 1px 0 var(--shell-edge);
+}
+
+.button:disabled {
+  color: #6f6a5c;
+  background: #ded9ca;
+  box-shadow:
+    0 0 0 1px rgb(110 98 70 / 0.22),
+    0 1px 0 var(--shell-edge);
+  cursor: default;
+}
+
+.button input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  opacity: 0;
+  font-size: 0;
+  cursor: pointer;
+}
+
+.button input::file-selector-button {
+  cursor: pointer;
+}
+
+.button:has(input:focus-visible) {
+  outline: 2px solid var(--cobalt-600);
+  outline-offset: 3px;
+}
+
+.dropHint {
+  margin-top: 12px;
+  color: #56523f;
+  font-size: 13px;
+  line-height: 18px;
+}
+
+@media (pointer: coarse) {
+  .dropHint:not([data-live]) {
+    visibility: hidden;
+    height: 0;
+    margin: 0;
+  }
+}
+
+.neck {
+  display: none;
+}
+
+.deck {
+  margin-top: 14px;
+}
+
+.keys {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  max-width: 360px;
+  margin-inline: auto;
+  gap: 10px;
+}
+
+.key {
+  border-radius: 10px 10px 12px 12px;
+  background: linear-gradient(#fffdf8, #ebe6d8);
+  box-shadow:
+    inset 0 1px 0 #fff,
+    inset 0 -3px 4px -2px rgb(110 98 70 / 0.25),
+    0 0 0 1px rgb(110 98 70 / 0.28),
+    0 4px 0 var(--shell-edge),
+    0 8px 10px -4px rgb(60 50 30 / 0.35);
+}
+
+.decorKeys {
+  display: none;
+}
+
+/* ---- from tablet up the whole desk set appears ---- */
+@media (min-width: 768px) {
+  .machine {
+    position: relative;
+  }
+
+  .machine {
+    padding-top: 16px;
+  }
+
+  /* The back of the housing, narrower and in shade, gives the case its depth. */
+  .machine::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    top: 0;
+    left: 8%;
+    right: 8%;
+    height: 60px;
+    border-radius: 30px 30px 0 0;
+    background:
+      repeating-linear-gradient(90deg, rgb(110 98 70 / 0.3) 0 3px, transparent 3px 11px) center 5px / 30% 6px no-repeat,
+      linear-gradient(#e4dfd1, #bdb6a3);
+    box-shadow:
+      inset 0 2px 1px #f8f5ec,
+      0 0 0 1px rgb(120 108 80 / 0.2);
+  }
+
+  .case {
+    padding: 26px 26px 20px;
+    border-radius: 36px 36px 28px 28px;
+  }
+
+  .bezel {
+    padding: 20px;
+    border-radius: 26px;
+  }
+
+  .screen {
+    padding: 18px;
+    border-radius: 22px / 26px;
+    font-size: 14px;
+    line-height: 21px;
+  }
+
+  .prompt input {
+    font-size: 14px;
+  }
+
+  .row {
+    grid-template-columns: 11ch minmax(0, 1fr);
+  }
+
+  .chin {
+    position: relative;
+    margin-top: 6px;
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: start;
+    gap: 16px;
+  }
+
+  /* A moulding seam between the tube and the drive. */
+  .chin::before {
+    content: "";
+    position: absolute;
+    top: 4px;
+    inset-inline: -26px;
+    height: 2px;
+    background: rgb(120 108 80 / 0.2);
+    box-shadow: 0 2px 0 rgb(255 255 255 / 0.7);
+    -webkit-mask: linear-gradient(90deg, #000 27%, transparent 27% 73%, #000 73%);
+    mask: linear-gradient(90deg, #000 27%, transparent 27% 73%, #000 73%);
+  }
+
+  .badge {
+    display: grid;
+    place-items: center;
+    align-self: end;
+    justify-self: start;
+    width: 54px;
+    height: 40px;
+    margin-left: 4px;
+    border-radius: 10px;
+    color: #7d7766;
+    background: linear-gradient(#d7d1c0, #ebe6d9);
+    box-shadow:
+      inset 0 2px 3px rgb(80 70 45 / 0.28),
+      0 1px 0 #fff;
+  }
+
+  .lamp {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 14px;
+    align-self: end;
+    height: 40px;
+    margin-right: 6px;
+  }
+
+  .vents {
+    width: 96px;
+    height: 30px;
+    border-radius: 4px;
+    background: repeating-linear-gradient(
+      90deg,
+      #a8a18e 0 3px,
+      #f4f1e8 3px 4px,
+      transparent 4px 9px
+    );
+  }
+
+  .lamp i {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, #eafff1, #3fd07a 45%, #1c8a4c);
+    box-shadow:
+      0 0 0 3px #cfc8b6,
+      0 0 8px 2px rgb(63 208 122 / 0.55);
+  }
+
+  .feedPath {
+    height: 74px;
+  }
+
+  .neck {
+    display: block;
+    width: 34%;
+    height: 26px;
+    margin: -2px auto 0;
+    background:
+      linear-gradient(rgb(70 60 38 / 0.35), transparent 70%),
+      linear-gradient(90deg, #bdb6a3, #e3ddcd 30%, #e8e3d4 60%, #bbb4a1);
+    clip-path: polygon(8% 0, 92% 0, 100% 100%, 0 100%);
+  }
+
+  .deck {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 22px;
+    width: 94%;
+    margin: 0 auto;
+    padding: 16px 20px 22px;
+    border-radius: 16px 16px 22px 22px;
+    background: linear-gradient(#d6d0bf, #e9e4d7 30%, #ddd7c6);
+    box-shadow:
+      inset 0 2px 1px #fbf9f3,
+      inset 0 -7px 0 -1px #c6bfac,
+      0 0 0 1px rgb(120 108 80 / 0.22),
+      0 26px 34px -22px rgb(30 34 60 / 0.45);
+  }
+
+  .keys {
+    display: flex;
+    max-width: none;
+    margin: 0;
+  }
+
+  .controls {
+    display: flex;
+    width: auto;
+  }
+
+  .decorKeys {
+    display: grid;
+    flex: 1;
+    grid-template-columns: repeat(7, minmax(0, 26px));
+    justify-content: center;
+    gap: 5px;
+    min-width: 0;
+    overflow: hidden;
+  }
+
+  .decorKeys i {
+    height: 19px;
+    border-radius: 4px;
+    background: linear-gradient(#f8f5ec, #e6e1d2);
+    box-shadow:
+      0 0 0 1px rgb(110 98 70 / 0.2),
+      0 2px 0 #b6af9c;
+  }
+}
+
+/* Side by side only once each pane has room for its lines. */
+@media (min-width: 1000px) {
+  .top {
+    grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+    gap: 16px;
+  }
+
+  .info {
+    margin-top: 0;
+  }
+}
