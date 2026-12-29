@@ -1,0 +1,365 @@
+/* A deep cobalt field that swells out of the white page and sinks back into it. */
+.section {
+  isolation: isolate;
+  overflow: clip;
+  padding-block: 144px;
+}
+
+.sky {
+  position: absolute;
+  z-index: -1;
+  inset: 76px -12%;
+  border-radius: 50% / 90px;
+  background: radial-gradient(closest-side, #1d4fd0, #0f2a75 42%, #0a1c52 58%, #11358f 76%, #3b73e0);
+  filter: blur(34px);
+  pointer-events: none;
+}
+
+@media (min-width: 768px) {
+  .section {
+    padding-block: 208px;
+  }
+
+  .sky {
+    inset: 104px -10%;
+    border-radius: 50% / 170px;
+    filter: blur(48px);
+  }
+}
+
+.card {
+  max-width: 640px;
+  margin-inline: auto;
+  padding: 24px 20px;
+  border-radius: var(--radius-panel);
+}
+
+@media (min-width: 640px) {
+  .card {
+    padding: 32px;
+  }
+}
+
+.head {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.avatar {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--black-button);
+  color: #fff;
+}
+
+.title {
+  font-size: 20px;
+  line-height: 26px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+
+.sub {
+  color: var(--ink-3);
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.track {
+  height: 3px;
+  margin-top: 20px;
+  border-radius: 3px;
+  background: var(--line);
+  overflow: hidden;
+}
+
+.track span {
+  display: block;
+  height: 100%;
+  background: var(--ink);
+  transform-origin: left;
+  transition: transform var(--slow) var(--ease);
+}
+
+.count {
+  margin-top: 8px;
+  text-align: right;
+  color: var(--ink-3);
+  font-size: 13px;
+  line-height: 18px;
+  font-variant-numeric: tabular-nums;
+}
+
+.resize {
+  /* The margin and the inner padding leave room for focus rings and button shadows. */
+  margin: 0 -14px -14px;
+  overflow: hidden;
+  transition: height 320ms var(--ease);
+}
+
+.inner {
+  display: flow-root;
+  padding: 8px 14px 14px;
+}
+
+.step {
+  min-width: 0;
+  animation: enter 320ms var(--ease) both;
+}
+
+@keyframes enter {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+
+.step legend {
+  float: left;
+  width: 100%;
+}
+
+.step legend + * {
+  clear: both;
+}
+
+.question {
+  display: block;
+  font-size: 24px;
+  line-height: 30px;
+  font-weight: 450;
+  letter-spacing: -0.01em;
+}
+
+.question:focus {
+  outline: none;
+}
+
+.note {
+  margin-top: 6px;
+  padding-top: 0;
+  color: var(--ink-3);
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.rows {
+  display: grid;
+  gap: 2px;
+  margin: 14px -10px 0;
+}
+
+.row {
+  position: relative;
+  display: grid;
+  grid-template-columns: 20px auto 1fr;
+  align-items: center;
+  column-gap: 12px;
+  min-height: 48px;
+  padding: 8px 10px;
+  border-radius: var(--radius-row);
+  cursor: pointer;
+  transition: background-color var(--fast) var(--ease);
+}
+
+.row:hover {
+  background: var(--mist);
+}
+
+.row:has(input:checked) {
+  background: var(--sky-100);
+}
+
+.row:has(input:focus-visible) {
+  outline: 2px solid var(--cobalt-600);
+  outline-offset: -2px;
+}
+
+.row input {
+  position: absolute;
+  opacity: 0;
+  width: 20px;
+  height: 20px;
+  left: 10px;
+  margin: 0;
+  cursor: pointer;
+}
+
+.marker {
+  position: relative;
+  z-index: 1;
+  width: 20px;
+  height: 20px;
+  border: 1.5px solid #9aa3b5;
+  border-radius: 50%;
+  background: #fff;
+  pointer-events: none;
+  transition:
+    border-color var(--fast) var(--ease),
+    border-width var(--fast) var(--ease);
+}
+
+.row input[type="radio"]:checked + .marker {
+  border: 6px solid var(--cobalt-600);
+}
+
+/* Several can be picked in step 1, so those markers are ticked. */
+.row input[type="checkbox"]:checked + .marker {
+  border-color: var(--cobalt-600);
+  background: var(--cobalt-600);
+}
+
+.row input[type="checkbox"]:checked + .marker::after {
+  content: "";
+  position: absolute;
+  left: 5.5px;
+  top: 2.5px;
+  width: 6px;
+  height: 10px;
+  border: solid #fff;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+
+/* The thin line that joins the round markers. */
+.linked .row:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  left: 19.5px;
+  top: calc(50% + 10px);
+  height: calc(100% - 18px);
+  width: 1px;
+  background: #c5ccda;
+}
+
+.label {
+  font-size: 16px;
+  line-height: 22px;
+}
+
+.helper {
+  grid-column: 2 / -1;
+  color: var(--ink-3);
+  font-size: 14px;
+  line-height: 20px;
+}
+
+@media (min-width: 640px) {
+  .helper {
+    grid-column: auto;
+  }
+}
+
+.fields {
+  display: grid;
+  gap: 14px;
+  padding-top: 16px;
+}
+
+.pair {
+  display: grid;
+  gap: 14px;
+}
+
+@media (min-width: 640px) {
+  .pair {
+    grid-template-columns: 1fr 1fr;
+    align-items: start;
+  }
+}
+
+.fields label {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 500;
+}
+
+.fields label span {
+  color: var(--ink-3);
+  font-weight: 400;
+}
+
+.fields input,
+.fields textarea {
+  display: block;
+  width: 100%;
+  padding: 11px 14px;
+  border: 1px solid #c9d0de;
+  border-radius: var(--radius-row);
+  background: #fff;
+  font-size: 16px;
+  line-height: 22px;
+}
+
+.fields textarea {
+  resize: vertical;
+  min-height: 104px;
+  max-height: 320px;
+}
+
+.fields [aria-invalid="true"] {
+  border-color: #b3261e;
+}
+
+.error {
+  margin-top: 6px;
+  color: #a3211a;
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.failure {
+  margin-top: 16px;
+  padding: 12px 14px;
+  border-radius: var(--radius-row);
+  background: #fdeeec;
+  color: #7f1d17;
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.failure a,
+.card noscript a {
+  text-decoration: underline;
+  overflow-wrap: anywhere;
+}
+
+.trap {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 20px;
+}
+
+.back {
+  min-height: 44px;
+  padding: 0 14px;
+  border-radius: var(--radius-pill);
+  font-size: 14px;
+  text-decoration: underline;
+  text-decoration-color: var(--line);
+  text-underline-offset: 4px;
+}
+
+.done {
+  padding-top: 8px;
+}
+
+.done .note {
+  margin-bottom: 20px;
+}
