@@ -141,3 +141,7 @@ form.card {
   clip-path: inset(50%);
   white-space: nowrap;
 }
+/* The chart ships with 11px axis text; 13px is the smallest the site uses. */
+.traffic :global(.activity-ribbon__chart) {
+  font-size: 13px;
+}
