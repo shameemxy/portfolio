@@ -25,7 +25,7 @@ const GLASS_QUERY =
 
 export default function Nav() {
   const pathname = usePathname();
-  const overHero = pathname === "/" || pathname.startsWith("/lab");
+  const overHero = pathname === "/";
   const [mounted, setMounted] = useState(false);
   const [tone, setTone] = useState<"blue" | "light">(overHero ? "blue" : "light");
   const [scrolled, setScrolled] = useState(false);
