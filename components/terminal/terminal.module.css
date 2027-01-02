@@ -130,7 +130,7 @@
   cursor: pointer;
 }
 
-.chip:hover:not(:disabled) {
+.chip:hover:not(:disabled):not([aria-pressed="true"]) {
   background: rgb(150 240 210 / 0.1);
 }
 
