@@ -21,8 +21,6 @@
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  max-width: var(--width-wide);
-  margin-inline: auto;
 }
 
 .nav-brand,
@@ -175,9 +173,16 @@
   outline-color: #fff;
 }
 
+/* Narrower than this, 24px sides would push the button off the screen. */
+@media (min-width: 384px) {
+  .nav {
+    padding-inline: 24px;
+  }
+}
+
 @media (min-width: 768px) {
   .nav {
-    padding: 18px 32px;
+    padding: 18px 40px;
   }
 
   .nav-brand {
