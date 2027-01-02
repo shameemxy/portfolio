@@ -103,12 +103,21 @@ export default function Nav() {
     openIntake();
   };
 
+  const home = (event: MouseEvent) => {
+    if (pathname !== "/" || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    // Next patches replaceState, so the router stays in step with the cleared hash.
+    if (window.location.hash) window.history.replaceState(null, "", `/${window.location.search}`);
+    const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    window.scrollTo({ top: 0, behavior: still ? "instant" : "smooth" });
+  };
+
   const lit = hover >= 0 ? hover : current;
 
   return (
     <header className="nav" data-tone={tone} data-scrolled={scrolled || undefined} data-fixed={mounted || undefined}>
       <nav aria-label="Main" className="nav-bar">
-        <Link href="/" className="nav-brand">
+        <Link href="/" className="nav-brand" onClick={home}>
           <Mark size={24} />
           <span className="nav-name">{site.name}</span>
         </Link>
