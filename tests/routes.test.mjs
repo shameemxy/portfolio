@@ -7,7 +7,8 @@ import { cleanEnv, load, scratchFolder } from "./helpers.mjs";
 const { NextRequest } = await import("next/server.js");
 const visitRoute = await load("app/api/visit/route.ts");
 const contactRoute = await load("app/api/contact/route.ts");
-const { composeEmail } = await load("lib/server/email.ts");
+const { fileStore } = await load("lib/server/file-store.ts");
+const { PRESETS } = await load("lib/scoper.ts");
 const options = await load("lib/intake-options.ts");
 
 const folder = await scratchFolder();
@@ -117,18 +118,37 @@ test("contact refuses what it should", async () => {
   assert.equal((await contact(message, { "content-type": "text/plain" })).status, 415);
 });
 
-test("contact saves without sending, then limits the sender", async () => {
-  process.env.RESEND_API_KEY = "not-a-real-key"; // Only one of the three, so email stays off.
-  for (let i = 0; i < 5; i++) {
+test("contact saves a copy, never claims an email, then limits the sender", async () => {
+  for (let i = 0; i < 4; i++) {
     const hiring = i === 0 ? { needs: ["hire"], stage: "Internship" } : {};
     const response = await contact({ ...message, ...hiring });
     assert.deepEqual(await response.json(), { status: "ok", delivery: "saved" });
   }
-  assert.equal((await contact(message)).status, 429);
+  // A scoper brief shares the limit. The label and timeline come from the server, not the request.
+  const brief = { preset: "crm", name: "Ravi", email: "ravi@example.com", details: "<b>hi</b>", timing: "1 day" };
+  assert.deepEqual(await (await contact(brief)).json(), { status: "ok", delivery: "saved" });
+  assert.equal((await contact(brief)).status, 429);
+
+  const [lead] = await fileStore.messages(1);
+  const crm = PRESETS.find((p) => p.id === "crm");
+  assert.deepEqual(
+    [lead.name, lead.email, lead.needs, lead.stage, lead.timing, lead.details],
+    ["Ravi", "ravi@example.com", "Custom CRM", "Build scoper", crm.timeline, "<b>hi</b>"],
+  );
+  assert.match(lead.received, /^\d{4}-\d{2}-\d{2} \d{2}:\d{2}$/);
+  assert.ok(!("senderHash" in lead));
 });
 
-test("email text is escaped", () => {
-  const mail = composeEmail({ ...message, name: '<img src=x onerror="1">', details: "<b>&</b>" });
-  assert.ok(!mail.html.includes("<img") && !mail.html.includes("<b>"));
-  assert.ok(mail.html.includes("&lt;b&gt;&amp;&lt;/b&gt;"));
+test("a scoper brief is checked like any other message", async () => {
+  const brief = { preset: "web-app", name: "Ravi", email: "ravi@example.com", details: "" };
+  for (const [body, field] of [
+    [{ ...brief, preset: "yacht" }, "preset"],
+    [{ ...brief, name: " " }, "name"],
+    [{ ...brief, email: "ravi@" }, "email"],
+    [{ ...brief, website: "https://spam.example" }, undefined],
+  ]) {
+    const response = await contact(body, { "x-forwarded-for": "192.0.2.50" });
+    assert.equal(response.status, 400);
+    if (field) assert.ok((await response.json()).fields[field], field);
+  }
 });

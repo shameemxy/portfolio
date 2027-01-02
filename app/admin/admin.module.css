@@ -145,3 +145,26 @@ form.card {
 .traffic :global(.activity-ribbon__chart) {
   font-size: 13px;
 }
+.leads {
+  margin-bottom: 16px;
+  overflow-wrap: anywhere;
+}
+.leads ol {
+  list-style: none;
+  margin: 12px 0 0;
+  padding: 0;
+}
+.leads li {
+  padding: 12px 0;
+  border-top: 1px solid var(--line, #e3e8f1);
+}
+.leads li .quiet {
+  margin-top: 0;
+}
+.leads a {
+  text-decoration: underline;
+}
+.details {
+  white-space: pre-wrap;
+  margin-top: 4px;
+}

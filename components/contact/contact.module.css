@@ -393,4 +393,15 @@
 
 .done .note {
   margin-bottom: 20px;
+  overflow-wrap: anywhere;
+}
+
+.done .question {
+  overflow-wrap: anywhere;
+}
+
+.doneActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
 }

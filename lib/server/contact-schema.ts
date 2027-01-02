@@ -1,10 +1,31 @@
 import { z } from "zod";
+import { PRESETS, type Preset } from "@/lib/scoper";
 import { HIRING_STAGES, LIMITS, NEEDS, PROJECT_STAGES, TIMINGS, type Need } from "@/lib/intake-options";
 
 const needValues = NEEDS.map((need) => need.value) as [Need, ...Need[]];
 
 /** Control characters have no place in a message, and Postgres cannot store the zero byte. */
 const clean = (text: string) => text.replace(/\r\n?/g, "\n").replace(/[^\P{Cc}\n\t]/gu, "").trim();
+
+/** Who is writing: the same rules for the four-step card and the build scoper. */
+const person = {
+  name: z
+    .string("Add your name.")
+    .transform((text) => clean(text).replace(/\s+/g, " "))
+    .pipe(z.string().min(1, "Add your name.").max(LIMITS.name, "That name is too long.")),
+  email: z
+    .string("Add your email address.")
+    .trim()
+    .max(LIMITS.email, "That email address is too long.")
+    .pipe(z.email("That email address doesn't look complete.")),
+  details: z
+    .string("The details could not be read.")
+    .max(LIMITS.details, "Keep the details under 4,000 characters.")
+    .transform(clean)
+    .default(""),
+  // Hidden from people. Anything typed here came from a script.
+  website: z.literal("").optional(),
+};
 
 export const contactSchema = z
   .object({
@@ -15,22 +36,7 @@ export const contactSchema = z
       .transform((needs) => [...new Set(needs)]),
     stage: z.string("Pick where things stand."),
     timing: z.enum(TIMINGS, "Pick a timing."),
-    name: z
-      .string("Add your name.")
-      .transform((text) => clean(text).replace(/\s+/g, " "))
-      .pipe(z.string().min(1, "Add your name.").max(LIMITS.name, "That name is too long.")),
-    email: z
-      .string("Add your email address.")
-      .trim()
-      .max(LIMITS.email, "That email address is too long.")
-      .pipe(z.email("That email address doesn't look complete.")),
-    details: z
-      .string("The details could not be read.")
-      .max(LIMITS.details, "Keep the details under 4,000 characters.")
-      .transform(clean)
-      .default(""),
-    // Hidden from people. Anything typed here came from a script.
-    website: z.literal("").optional(),
+    ...person,
   })
   .superRefine(({ needs, stage }, context) => {
     const allowed: string[] = [
@@ -42,4 +48,8 @@ export const contactSchema = z
     }
   });
 
-export type ContactMessage = Omit<z.output<typeof contactSchema>, "website">;
+/** A scoper brief. Only the preset's id is taken; its label and timeline are the server's own. */
+export const scoperSchema = z.object({
+  preset: z.enum(PRESETS.map((preset) => preset.id) as [Preset["id"], ...Preset["id"][]], "Pick a build."),
+  ...person,
+});

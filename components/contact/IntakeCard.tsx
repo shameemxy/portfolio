@@ -5,6 +5,7 @@ import { Mark } from "@/components/brand/Mark";
 import { Button } from "@/components/ui/Button";
 import type { IntakeRequest } from "@/lib/intake";
 import { LIMITS, NEEDS, stagesFor, TIMINGS, type Need } from "@/lib/intake-options";
+import { PRIVACY, sendBrief, sentLine, type Outcome } from "@/lib/send-brief";
 import { site } from "@/lib/site";
 import styles from "./contact.module.css";
 
@@ -28,6 +29,15 @@ type Errors = Partial<Record<string, string>>;
 /** Which step holds each field, so a server complaint can be shown where it belongs. */
 const STEP_OF: Record<string, number> = { needs: 0, stage: 1, timing: 2, name: 3, email: 3, details: 3 };
 
+/** What the template is told about the four answers. */
+const templateParams = (answers: Answers) => ({
+  from_name: answers.name.trim(),
+  from_email: answers.email.trim(),
+  project_type: answers.needs.map((value) => NEEDS.find((need) => need.value === value)!.label).join(", "),
+  scope_summary: `Stage: ${answers.stage}\nTiming: ${answers.timing}`,
+  message: answers.details.trim() || "(no details added)",
+});
+
 const question = (step: number, needs: Need[]) =>
   [
     "What do you need?",
@@ -42,7 +52,9 @@ export function IntakeCard() {
   const [errors, setErrors] = useState<Errors>({});
   const [failure, setFailure] = useState("");
   const [sending, setSending] = useState(false);
-  const [delivery, setDelivery] = useState<"sent" | "saved" | null>(null);
+  /** What happened after Send: the email went, or it has to go from the visitor's mail app. */
+  const [delivery, setDelivery] = useState<(Outcome & { status: "sent" | "fallback" }) | null>(null);
+  const [sentTo, setSentTo] = useState("");
   const [height, setHeight] = useState<number>();
 
   const inner = useRef<HTMLDivElement>(null);
@@ -121,32 +133,27 @@ export function IntakeCard() {
       document.getElementById(`intake-${first}`)?.focus();
       return;
     }
+    // People never see this field. A script that fills it gets nothing sent.
+    if (answers.website) return;
     setSending(true);
-    try {
-      const response = await fetch("/api/contact", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(answers),
-        signal: AbortSignal.timeout(20_000),
-      });
-      const body: { status?: string; delivery?: string; message?: string; fields?: Errors } = await response.json();
-      if (body.status === "ok" && (body.delivery === "sent" || body.delivery === "saved")) {
-        moveFocus.current = true;
-        setDelivery(body.delivery);
-        setAnswers(EMPTY);
-        note.current = "";
-        setStep(0);
-      } else {
-        const fields = body.fields ?? {};
-        setErrors(fields);
-        setFailure(body.message || "That didn't send.");
-        const earliest = Math.min(...Object.keys(fields).map((key) => STEP_OF[key] ?? 3), 3);
-        if (earliest < step) go(earliest);
-      }
-    } catch {
-      setFailure("That didn't send. Check your connection and try again.");
-    } finally {
-      setSending(false);
+    const params = templateParams(answers);
+    const outcome = await sendBrief(answers, params);
+    setSending(false);
+    if (outcome.status === "refused") {
+      setErrors(outcome.fields);
+      setFailure(outcome.message);
+      const earliest = Math.min(...Object.keys(outcome.fields).map((key) => STEP_OF[key] ?? 3), 3);
+      if (earliest < step) go(earliest);
+      return;
+    }
+    moveFocus.current = true;
+    setSentTo(params.from_email);
+    setDelivery(outcome);
+    // After a failed send the answers stay, so nothing has to be typed again.
+    if (outcome.status === "sent") {
+      setAnswers(EMPTY);
+      note.current = "";
+      setStep(0);
     }
   };
 
@@ -203,18 +210,25 @@ export function IntakeCard() {
           {delivery ? (
             <div className={styles.done}>
               <h3 ref={heading as React.RefObject<HTMLHeadingElement>} tabIndex={-1} className={styles.question}>
-                {delivery === "sent" ? "Sent. It's in my inbox." : "Saved. I'll see it when I next check messages."}
+                {delivery.status === "sent" ? sentLine(sentTo) : "The email didn't go from here."}
               </h3>
-              <p className={styles.note}>Thank you for writing.</p>
-              <Button
-                variant="quiet"
-                onClick={() => {
-                  moveFocus.current = true;
-                  setDelivery(null);
-                }}
-              >
-                Write another
-              </Button>
+              <p className={styles.note}>
+                {delivery.status === "sent"
+                  ? "Thank you for writing."
+                  : `${delivery.saved ? "A copy is saved, but please" : "Please"} send it from your mail app to ${site.email}.`}
+              </p>
+              <div className={styles.doneActions}>
+                {delivery.status === "fallback" ? <Button href={delivery.href}>Open in your mail app</Button> : null}
+                <Button
+                  variant="quiet"
+                  onClick={() => {
+                    moveFocus.current = true;
+                    setDelivery(null);
+                  }}
+                >
+                  {delivery.status === "sent" ? "Write another" : "Back to your answers"}
+                </Button>
+              </div>
             </div>
           ) : (
             <form onSubmit={submit} noValidate>
@@ -330,6 +344,8 @@ export function IntakeCard() {
                   {failure} You can also email <a href={`mailto:${site.email}`}>{site.email}</a>.
                 </p>
               ) : null}
+
+              {step === STEPS - 1 ? <p className={styles.note}>{PRIVACY}</p> : null}
 
               <div className={styles.actions}>
                 {step < STEPS - 1 ? (

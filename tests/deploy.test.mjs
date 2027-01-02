@@ -19,15 +19,10 @@ const { site } = await load("lib/site.ts");
 const SECRET = "test-only-secret-0123456789";
 const BROWSER = "Mozilla/5.0 (Windows NT 10.0) Chrome/140 Safari/537.36";
 
-let emails = [];
 let logs = [];
 let address = 0;
-// Stand-ins for Resend and for Neon: nothing here leaves the machine.
-globalThis.fetch = async (url, init) => {
-  assert.equal(String(url), "https://api.resend.com/emails");
-  emails.push(JSON.parse(init.body));
-  return new Response("{}", { status: 200 });
-};
+// A stand-in for Neon, and nothing else may leave the machine.
+globalThis.fetch = async (url) => assert.fail(`A network request was made to ${url}`);
 neonConfig.fetchFunction = async () =>
   new Response(JSON.stringify({ message: 'relation "site_visitors" does not exist', code: "42P01" }), { status: 400 });
 console.error = (...parts) => logs.push(parts.join(" "));
@@ -35,7 +30,6 @@ console.error = (...parts) => logs.push(parts.join(" "));
 beforeEach(() => {
   cleanEnv();
   process.env.VERCEL = "1";
-  emails = [];
   logs = [];
   address += 1;
 });
@@ -86,48 +80,26 @@ test("no variables: tickets off, contact refuses and offers email, admin is clos
   assert.equal(response.status, 503);
   const reply = await response.json();
   assert.equal(reply.status, "error");
-  assert.match(reply.message, /not sent/);
+  assert.match(reply.message, /could not be saved|not sent/);
   // The form prints the address after whatever the server says.
   const form = await readFile(path.join(root, "components", "contact", "IntakeCard.tsx"), "utf8");
   assert.match(form, /\{failure\} You can also email <a href=\{`mailto:\$\{site\.email\}`\}>/);
   assert.deepEqual(await adminView(undefined), { state: "closed" });
   assert.equal((await signIn()).status, 404);
-  assert.equal(emails.length, 0);
 });
 
-test("Resend key and admin secret only: contact goes by email", async () => {
+test("database without tables: nothing saved, visits off, one log line names the schema", async () => {
   process.env.ADMIN_SECRET = SECRET;
-  process.env.RESEND_API_KEY = "test-key";
-  assert.equal(await getStore(), null);
-  assert.deepEqual(await visit(), { status: "unavailable" });
-  assert.deepEqual(await (await contact()).json(), { status: "ok", delivery: "sent" });
-  assert.equal(emails.length, 1);
-  assert.deepEqual(emails[0].to, [site.email]);
-  assert.equal(emails[0].from, "Portfolio <onboarding@resend.dev>");
-  assert.equal(emails[0].reply_to, "asha@example.com");
-  process.env.CONTACT_FROM = "Me <me@example.org>";
-  process.env.CONTACT_TO = "inbox@example.org";
-  await contact();
-  assert.deepEqual([emails[1].from, emails[1].to], ["Me <me@example.org>", ["inbox@example.org"]]);
-});
-
-test("database without tables: visits off, email still goes, one log line names the schema", async () => {
-  process.env.ADMIN_SECRET = SECRET;
-  process.env.RESEND_API_KEY = "test-key";
   process.env.DATABASE_URL = "postgresql://owner:hidden-password@ep-hidden.invalid/main";
   assert.deepEqual(await visit(), { status: "unavailable" });
-  assert.deepEqual(await (await contact()).json(), { status: "ok", delivery: "sent" });
-  assert.equal(emails.length, 1);
+  // The browser still emails the message when the server answers like this.
+  assert.equal((await contact()).status, 503);
   const cookie = (await signIn()).headers.get("set-cookie");
   const view = await adminView(cookie.match(/sm_admin=([^;]+)/)[1]);
   assert.deepEqual(view, { state: "signed-in", stats: null, problem: "no-tables" });
   assert.equal(logs.length, 1, logs.join("\n"));
   assert.match(logs[0], /db\/schema\.sql/);
   assert.ok(!/hidden|postgres|invalid/.test(logs[0]));
-
-  // Without email there is nowhere left for the message, and the reply says so.
-  delete process.env.RESEND_API_KEY;
-  assert.equal((await contact()).status, 503);
 
   // A malformed connection string must not reach the log either.
   logs = [];

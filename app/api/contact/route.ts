@@ -1,7 +1,7 @@
 import { randomUUID } from "node:crypto";
 import { NextResponse } from "next/server";
-import { contactSchema } from "@/lib/server/contact-schema";
-import { emailMessage } from "@/lib/server/email";
+import { presetById } from "@/lib/scoper";
+import { contactSchema, scoperSchema } from "@/lib/server/contact-schema";
 import { underLimit } from "@/lib/server/rate-limit";
 import { originMatches, readJson, senderHashes } from "@/lib/server/request";
 import { getStore } from "@/lib/server/store";
@@ -10,7 +10,7 @@ import { logStoreError } from "@/lib/server/store-errors";
 const MAX_BYTES = 16 * 1024;
 const PER_SENDER = 5;
 const PER_ADDRESS = 20;
-const FIELDS = ["needs", "stage", "timing", "name", "email", "details"];
+const FIELDS = ["needs", "stage", "timing", "name", "email", "details", "preset"];
 
 function refuse(status: number, message: string, fields?: Record<string, string>) {
   return NextResponse.json({ status: "error", message, fields }, { status, headers: { "Cache-Control": "no-store" } });
@@ -29,7 +29,8 @@ export async function POST(request: Request) {
       : refuse(400, "The message could not be read.");
   }
 
-  const parsed = contactSchema.safeParse(body.value);
+  const scoped = typeof body.value === "object" && body.value !== null && "preset" in body.value;
+  const parsed = (scoped ? scoperSchema : contactSchema).safeParse(body.value);
   if (!parsed.success) {
     const fields: Record<string, string> = {};
     for (const issue of parsed.error.issues) {
@@ -47,30 +48,36 @@ export async function POST(request: Request) {
   const tooMany = "That's several messages in the last hour, so this one was not sent.";
   if (!underLimit(hashes.device, PER_SENDER) || !underLimit(hashes.address, PER_ADDRESS)) return refuse(429, tooMany);
 
-  const { website: _unused, ...message } = parsed.data;
-  const id = randomUUID();
-  let saved = false;
+  // The scoper has no stage or timing questions, so those columns say where the brief came from
+  // and which estimate the visitor was shown.
+  const data = parsed.data;
+  let answers: { needs: string; stage: string; timing: string };
+  if ("preset" in data) {
+    const preset = presetById(data.preset)!;
+    answers = { needs: preset.label, stage: "Build scoper", timing: preset.timeline };
+  } else {
+    answers = { needs: data.needs.join(", "), stage: data.stage, timing: data.timing };
+  }
+
   const store = await getStore().catch((error) => {
     logStoreError("The database could not be opened", error);
     return null;
   });
   if (store) {
     try {
-      const row = { id, ...message, needs: message.needs.join(", "), senderHash: hashes.device };
+      const row = {
+        id: randomUUID(),
+        name: data.name,
+        email: data.email,
+        details: data.details,
+        ...answers,
+        senderHash: hashes.device,
+      };
       if ((await store.saveMessage(row, PER_SENDER, new Date())) === "limited") return refuse(429, tooMany);
-      saved = true;
+      return NextResponse.json({ status: "ok", delivery: "saved" }, { headers: { "Cache-Control": "no-store" } });
     } catch (error) {
       logStoreError("Contact message could not be saved", error);
     }
   }
-
-  const email = await emailMessage(id, message);
-  if (email === "sent" && saved) await store?.markEmailed(id).catch(() => undefined);
-  if (!saved && email !== "sent") {
-    return refuse(503, "The message was not sent because this form is not working right now.");
-  }
-  return NextResponse.json(
-    { status: "ok", delivery: email === "sent" ? "sent" : "saved" },
-    { headers: { "Cache-Control": "no-store" } },
-  );
+  return refuse(503, "The message could not be saved.");
 }

@@ -261,7 +261,7 @@ export default function TicketDesk() {
                 <span className={styles.ghost} />
               </div>
             )}
-            <p className={styles.note}>Feed this file to the terminal below and it draws you a picture.</p>
+            <p className={styles.note}>Type ticket in the terminal below, feed it this file, and it draws you a picture.</p>
           </div>
         </div>
 
@@ -302,7 +302,7 @@ export default function TicketDesk() {
             <Button variant="white" onClick={restore}>
               Put it back together
             </Button>
-            <Button href="#terminal" variant="white" arrow>
+            <Button href="#terminal" variant="white" arrow onClick={() => window.dispatchEvent(new Event("sm:ticket-mode"))}>
               Take it to the terminal
             </Button>
           </>

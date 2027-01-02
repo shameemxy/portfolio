@@ -130,3 +130,22 @@ test("message and sign-in limits", async () => {
     assert.equal(await target.takeAdminTry(hash("e"), 5, window, at("2027-04-01T08:16:00Z")), true);
   }
 });
+
+test("saved messages come back newest first, without the sender hash", async () => {
+  const { store } = await pgliteStore();
+  await scratchFolder();
+  for (const target of [store, fileStore]) {
+    for (const [name, time] of [["First", "2027-05-01T08:00:00Z"], ["Second", "2027-05-01T20:00:00Z"]]) {
+      await target.saveMessage(
+        { id: randomUUID(), name, email: "a@example.com", needs: "build", stage: "Just an idea",
+          timing: "Within a month", details: "", senderHash: hash("c") },
+        5,
+        at(time),
+      );
+    }
+    const rows = await target.messages(10);
+    assert.deepEqual(rows.map((r) => [r.name, r.received]), [["Second", "2027-05-02 01:30"], ["First", "2027-05-01 13:30"]]);
+    assert.ok(rows.every((r) => !("senderHash" in r) && !("sender_hash" in r)));
+    assert.equal((await target.messages(1)).length, 1);
+  }
+});

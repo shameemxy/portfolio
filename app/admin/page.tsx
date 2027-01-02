@@ -3,7 +3,8 @@ import { cookies } from "next/headers";
 import { notFound } from "next/navigation";
 import { ADMIN_COOKIE } from "@/lib/server/admin-auth";
 import { adminView } from "@/lib/server/admin-view";
-import type { Count, Stats } from "@/lib/server/store";
+import { NEEDS } from "@/lib/intake-options";
+import type { Count, Lead, Stats } from "@/lib/server/store";
 import styles from "./admin.module.css";
 import { Traffic } from "./traffic";
 
@@ -61,13 +62,50 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
         </form>
       </header>
       {view.stats ? (
-        <Figures stats={view.stats} />
+        <>
+          <Leads leads={view.leads} />
+          <Figures stats={view.stats} />
+        </>
       ) : (
         <p className={styles.card}>
           {PROBLEMS[view.problem]}
         </p>
       )}
     </main>
+  );
+}
+
+const needLabels = (needs: string) =>
+  needs
+    .split(", ")
+    .map((value) => NEEDS.find((need) => need.value === value)?.label ?? value)
+    .join(", ");
+
+function Leads({ leads }: { leads: Lead[] }) {
+  return (
+    <section className={`${styles.card} ${styles.leads}`}>
+      <h2>Leads</h2>
+      <p className={styles.quiet}>
+        Saved copies, newest first, up to 50. This page does not know whether the email arrived.
+      </p>
+      {leads.length === 0 ? (
+        <p className={styles.quiet}>No messages yet.</p>
+      ) : (
+        <ol>
+          {leads.map((lead) => (
+            <li key={lead.id}>
+              <p>
+                <strong>{lead.name}</strong> <a href={`mailto:${encodeURIComponent(lead.email)}`}>{lead.email}</a>
+              </p>
+              <p className={styles.quiet}>
+                {lead.received} IST. {needLabels(lead.needs)}. {lead.stage}. {lead.timing}.
+              </p>
+              {lead.details ? <p className={styles.details}>{lead.details}</p> : null}
+            </li>
+          ))}
+        </ol>
+      )}
+    </section>
   );
 }
 

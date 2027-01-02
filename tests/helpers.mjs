@@ -33,7 +33,8 @@ export async function scratchFolder() {
 
 export function cleanEnv() {
   for (const name of [
-    "DATABASE_URL", "VISITOR_SALT", "ADMIN_SECRET", "RESEND_API_KEY", "CONTACT_FROM", "CONTACT_TO",
+    "DATABASE_URL", "VISITOR_SALT", "ADMIN_SECRET",
+    "NEXT_PUBLIC_EMAILJS_SERVICE_ID", "NEXT_PUBLIC_EMAILJS_TEMPLATE_ID", "NEXT_PUBLIC_EMAILJS_PUBLIC_KEY",
     "VERCEL", "VERCEL_ENV", "VERCEL_REGION",
   ]) delete process.env[name];
 }

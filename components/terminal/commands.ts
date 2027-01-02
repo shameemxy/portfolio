@@ -9,6 +9,7 @@ export type Line = { kind: "echo" | "out" | "error"; text: string; href?: string
 export type Action =
   | { type: "clear" }
   | { type: "draw" }
+  | { type: "ticket" }
   | { type: "contact" }
   | { type: "resume" }
   | { type: "open"; slug: string };
@@ -17,14 +18,15 @@ export type Result = { lines: Line[]; action?: Action };
 
 const COMMANDS: [string, string][] = [
   ["help", "this list"],
-  ["work", "the seven projects"],
+  ["projects", "the seven projects"],
+  ["stack", "what I build with"],
+  ["resume", "download the one-page PDF"],
+  ["clear", "empty the screen"],
   ["open <project>", "go to one project"],
   ["awards", "prizes and papers"],
-  ["resume", "download the one-page PDF"],
-  ["ticket", "your visitor ticket"],
+  ["contact", "the four-step form"],
+  ["ticket", "ticket drawing mode"],
   ["draw", "draw from your ticket"],
-  ["contact", "start a build or talk about a role"],
-  ["clear", "empty the screen"],
 ];
 
 const NAMES = COMMANDS.map(([name]) => name.split(" ")[0]);
@@ -39,6 +41,11 @@ export function run(input: string, ticket: Ticket | null): Result {
   switch (word.toLowerCase()) {
     case "help":
       return { lines: COMMANDS.map(([name, what]) => out(`${name.padEnd(16)}${what}`)) };
+    case "stack":
+      return {
+        lines: [...new Set(projects.flatMap((p) => p.stack))].map((name) => out(name)),
+      };
+    case "projects":
     case "work":
       return {
         lines: [
@@ -67,6 +74,7 @@ export function run(input: string, ticket: Ticket | null): Result {
     case "ticket":
       return ticket
         ? {
+            action: { type: "ticket" },
             lines: [
               out(`ticket  ${ticket.id}`),
               out(`issued  ${ticket.issued}`),
@@ -74,7 +82,10 @@ export function run(input: string, ticket: Ticket | null): Result {
               out("Tear it off in the ticket section, or type draw.", "#resources"),
             ],
           }
-        : { lines: [out("No ticket for this visit. A downloaded ticket file still works here.")] };
+        : {
+            lines: [out("No ticket for this visit. A downloaded ticket file still works here.")],
+            action: { type: "ticket" },
+          };
     case "draw":
       return { lines: [], action: { type: "draw" } };
     case "contact":

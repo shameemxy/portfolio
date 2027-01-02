@@ -1,6 +1,6 @@
 import { randomUUID } from "node:crypto";
 import { dayLabel, hourLabel } from "./labels";
-import type { Count, Store, Visitor } from "./store";
+import type { Count, Lead, Store, Visitor } from "./store";
 
 export type Statement = [text: string, params?: unknown[]];
 
@@ -104,6 +104,13 @@ where (
 ) < $10::int
 returning id`;
 
+const MESSAGES = `
+select id, name, email, needs, stage, timing, details,
+       to_char(created_at at time zone 'Asia/Kolkata', 'YYYY-MM-DD HH24:MI') as received
+from intake_messages
+order by created_at desc
+limit $1::int`;
+
 const FORGET_TRIES = "delete from admin_tries where address_hash = $1::text and tried_at <= $2::timestamptz";
 
 const TAKE_TRY = `
@@ -157,8 +164,8 @@ export function sqlStore(db: Db): Store {
       return inserted.length > 0 ? "saved" : "limited";
     },
 
-    async markEmailed(messageId) {
-      await db.query("update intake_messages set emailed_at = now() where id = $1::uuid", [messageId]);
+    async messages(limit) {
+      return (await db.query(MESSAGES, [limit])) as Lead[];
     },
 
     async takeAdminTry(addressHash, limit, windowMs, now) {

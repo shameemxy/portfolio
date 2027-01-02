@@ -135,7 +135,7 @@ ${mark(44, 40, 30, 'fill="#ffffff"')}
 <text x="44" y="158" font-size="60" letter-spacing="-1.5" fill="#ffffff">Visitor ticket</text>
 ${place ? label(44, 208, "Place") + value(44, 234, place) + label(280, 208, "Issued") + value(280, 234, date) : label(44, 208, "Issued") + value(44, 234, date)}
 <path d="M44 264H${main - 44}" stroke="#ffffff" stroke-opacity="0.28"/>
-<text x="44" y="300" font-size="17" fill="#e6effd">Feed this file to the terminal below and it draws you a picture.</text>
+<text x="44" y="300" font-size="17" fill="#e6effd">Type ticket in the terminal on the site, then feed it this file.</text>
 <g transform="translate(${main} 0)">
 <path d="${stubPath(stub, height)}" fill="#ffffff" stroke="#d5def0"/>
 <g fill="#10131a">${bars}</g>

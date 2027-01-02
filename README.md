@@ -1,6 +1,6 @@
 # Shameem Muhammed, portfolio
 
-A personal portfolio: a one-page site with seven project case pages, awards, a visitor ticket that can be torn off and downloaded, a terminal that turns that ticket into a pixel drawing, a four-step contact form, and a private admin page for visitor figures.
+A personal portfolio: a one-page site with seven project case pages, awards, a visitor ticket that can be torn off and downloaded, a terminal that turns that ticket into a pixel drawing, a terminal build scoper, a four-step contact form, and a private admin page for visitor figures and leads.
 
 Built with Next.js, React, TypeScript, Tailwind CSS, Postgres (Neon) and one Python function.
 
@@ -24,20 +24,24 @@ With no environment variables set, visits and messages are kept in `.data/`, whi
 
 ## Environment variables
 
-Three are enough on Vercel:
+Set these on Vercel:
 
 - `DATABASE_URL`: Neon connection string. Without it, visits are not counted on Vercel; locally, data stays in `.data/`.
 - `ADMIN_SECRET`: password for `/admin`, at least 16 characters. Without it the page does not exist.
-- `RESEND_API_KEY`: key for emailing contact messages.
+- `NEXT_PUBLIC_EMAILJS_SERVICE_ID`, `NEXT_PUBLIC_EMAILJS_TEMPLATE_ID`, `NEXT_PUBLIC_EMAILJS_PUBLIC_KEY`: EmailJS values. They are public, and are read at build time.
 
 Optional overrides:
 
 - `VISITOR_SALT`: salt for hashing visitor addresses. When empty it is derived from `ADMIN_SECRET`, so on Vercel one of the two is needed for tickets and the contact form.
-- `CONTACT_FROM`: sender of contact emails. The default, `Portfolio <onboarding@resend.dev>`, is Resend's test sender and only delivers to the address the Resend account was opened with.
-- `CONTACT_TO`: where contact emails go. The default is the site's own address.
 - `NEXT_PUBLIC_SITE_URL`: public address, used for canonical and share links.
 
 Changes take effect on the next deploy.
+
+## Messages
+
+The terminal scoper and the four-step form save a copy through `POST /api/contact`, then send the email from the browser with EmailJS. Saved copies are listed on `/admin`.
+
+The EmailJS template receives `from_name`, `from_email`, `project_type`, `scope_summary` and `message`. Set its recipient in EmailJS and use `{{from_email}}` as Reply To.
 
 ## Database
 

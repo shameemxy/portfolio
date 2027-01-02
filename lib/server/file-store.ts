@@ -15,7 +15,7 @@ type StoredVisitor = {
   /** Start of each hour, India time, in which this visitor was seen. */
   hours: number[];
 };
-type StoredMessage = NewMessage & { createdAt: number; emailedAt: number | null };
+type StoredMessage = NewMessage & { createdAt: number };
 type StoredTry = { addressHash: string; at: number };
 
 const HOUR = 60 * 60 * 1000;
@@ -132,19 +132,22 @@ export const fileStore: Store = {
       const since = now.getTime() - HOUR;
       const recent = messages.filter((row) => row.senderHash === message.senderHash && row.createdAt > since);
       if (recent.length >= hourlyLimit) return "limited";
-      messages.push({ ...message, createdAt: now.getTime(), emailedAt: null });
+      messages.push({ ...message, createdAt: now.getTime() });
       await write("messages.json", messages);
       return "saved";
     });
   },
 
-  markEmailed(messageId) {
+  messages(limit) {
     return inTurn(async () => {
-      const messages = await read<StoredMessage>("messages.json");
-      const message = messages.find((row) => row.id === messageId);
-      if (!message) return;
-      message.emailedAt = Date.now();
-      await write("messages.json", messages);
+      const rows = await read<StoredMessage>("messages.json");
+      return rows
+        .sort((a, b) => b.createdAt - a.createdAt)
+        .slice(0, limit)
+        .map(({ id, name, email, needs, stage, timing, details, createdAt }) => ({
+          id, name, email, needs, stage, timing, details,
+          received: istText(createdAt).slice(0, 16).replace("T", " "),
+        }));
     });
   },
 

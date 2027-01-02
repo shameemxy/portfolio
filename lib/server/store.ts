@@ -43,6 +43,12 @@ export type NewMessage = {
   senderHash: string;
 };
 
+/** A saved brief as /admin shows it. */
+export type Lead = Omit<NewMessage, "senderHash"> & {
+  /** YYYY-MM-DD HH:MM in India. */
+  received: string;
+};
+
 export interface Store {
   /**
    * Cookie match first. Otherwise the address hash, only for a visitor seen in the past 24 hours,
@@ -52,7 +58,8 @@ export interface Store {
   stats(now: Date): Promise<Stats>;
   /** Checks the hourly limit and saves as one step, so parallel sends can't pass it together. */
   saveMessage(message: NewMessage, hourlyLimit: number, now: Date): Promise<"saved" | "limited">;
-  markEmailed(messageId: string): Promise<void>;
+  /** Newest first. */
+  messages(limit: number): Promise<Lead[]>;
   /** Counts one sign-in attempt. False once the limit for the window is used up. */
   takeAdminTry(addressHash: string, limit: number, windowMs: number, now: Date): Promise<boolean>;
 }
